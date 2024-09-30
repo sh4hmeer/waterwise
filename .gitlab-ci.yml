@@ -1,4 +1,4 @@
-7ystages:
+stages:
   - build
   - test
   - lint
