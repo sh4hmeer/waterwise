@@ -2,6 +2,8 @@ CREATE DATABASE IF NOT EXISTS template_db; -- temporarily creating db in here as
 use template_db;
 
 CREATE TABLE if NOT EXISTS water_quality (
+    id int auto_increment comment 'Primary Key'
+        primary key,
     lake_name VARCHAR(100),  -- Name of the lake where the sample was taken
     station_code VARCHAR(50),  -- Station code for the sampling point
     station_name VARCHAR(100),  -- Specific name or details of the station
