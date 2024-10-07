@@ -5,6 +5,14 @@ import org.springframework.stereotype.Service;
 
 import com.example.cis4900.spring.template.data.dao.Datadao;
 import com.example.cis4900.spring.template.data.models.Data;
+import com.example.cis4900.spring.template.data.models.CombinedData;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 
 @Service
 public class DataServiceImpl implements DataServices {
@@ -15,7 +23,7 @@ public class DataServiceImpl implements DataServices {
     @Override
     public String addData(Data newData) {
         try {
-             datadao.save(newData);
+            datadao.save(newData);
         } catch (Exception exception) {
             return exception.getMessage();
         }
@@ -65,5 +73,60 @@ public class DataServiceImpl implements DataServices {
     @Override
     public Integer count() {
         return datadao.getCount();
+    }
+
+    // get both water quality and wastewater data and combine them
+    @Override
+    public CombinedData fetchCombinedData(String waterApiUrl, String wastewaterApiUrl) {
+        Data waterData = fetchWaterQualityData(waterApiUrl);
+        Data wastewaterData = fetchWastewaterData(wastewaterApiUrl);
+
+        // combine both data sets into a single object
+        return new CombinedData(waterData, wastewaterData);
+    }
+
+    // get water quality data from the Python API
+    public Data fetchWaterQualityData(String apiUrl) {
+        HttpClient client = HttpClient.newHttpClient();
+        HttpRequest request = HttpRequest.newBuilder(URI.create(apiUrl)).build();
+
+        try {
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() == 200) {
+                // parse and return water quality   data
+                return parseData(response.body());
+            }
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    // get wastewater data from the Python API
+    public Data fetchWastewaterData(String apiUrl) {
+        HttpClient client = HttpClient.newHttpClient();
+        HttpRequest request = HttpRequest.newBuilder(URI.create(apiUrl)).build();
+
+        try {
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() == 200) {
+                // parse and return wastewater data
+                return parseData(response.body());
+            }
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    // parse JSON data into a Data object
+    private Data parseData(String jsonData) {
+        ObjectMapper objectMapper = new ObjectMapper();
+        try {
+            return objectMapper.readValue(jsonData, Data.class);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }
