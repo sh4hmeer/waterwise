@@ -36,14 +36,6 @@ public class DataController {
         return dataServices.getData(id);
     }
 
-    @GetMapping("/combined")
-     private @ResponseBody CombinedData getCombinedData() {
-        String waterApiUrl = "http://localhost:8000/api/water-quality";  // change to actual Python API URL
-        String wastewaterApiUrl = "http://localhost:8000/api/wastewater"; // change to actual Python API URL
-        return dataServices.fetchCombinedData(waterApiUrl, wastewaterApiUrl);
-    }
-
-
     @PutMapping("/update")
     private @ResponseBody String updateData(@RequestBody Data updatedData) {
         return dataServices.updateData(updatedData);

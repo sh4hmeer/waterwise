@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity // This tells Hibernate to make a table out of this class
+@Table(name = "water_quality")
 public class Data {
 
     @Id
