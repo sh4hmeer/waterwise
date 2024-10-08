@@ -16,9 +16,7 @@ EXPOSE 8000
 
 # Run FastAPI app using Uvicorn
 
-# CMD ["uvicorn", "script:app", "--host", "0.0.0.0", "--port", "8000"]
-
-CMD ["python", "script.py"]
+CMD ["uvicorn", "script:app", "--host", "0.0.0.0", "--port", "8000"]
 
 # These next lines set up a cron job to
 # run the script every 24 hours.
