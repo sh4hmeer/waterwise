@@ -4,12 +4,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity // This tells Hibernate to make a table out of this class
-@Table(name = "waste_water")
+@Table(name = "industrial_wastewater")
 public class IndustrialWastewater {
 
     @Id
