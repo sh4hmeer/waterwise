@@ -27,3 +27,22 @@ CREATE TABLE if NOT EXISTS water_quality (
     silicate DECIMAL(10, 2),  -- Silicate (mg/L)
     sulfate DECIMAL(10, 2)  -- Sulfate (mg/L)
 );
+
+CREATE TABLE IF NOT EXISTS industrial_wastewater (
+    id INT AUTO_INCREMENT COMMENT 'Primary Key' PRIMARY KEY,
+    sector VARCHAR(100),  -- Industrial sector of the facility
+    works_name VARCHAR(100),  -- Name of the industrial facility
+    company_code VARCHAR(50),  -- Unique code for the company
+    municipality VARCHAR(100),  -- Municipality where the facility is located
+    sample_date DATE,  -- Date when the wastewater sample was taken
+    control_point_name VARCHAR(100),  -- Name of the sampling location within the facility
+    control_point_id VARCHAR(50),  -- Unique ID for the control point
+    parameter_name VARCHAR(100),  -- Pollutant or substance being measured
+    parameter_reported_as VARCHAR(50),  -- How the parameter is expressed
+    frequency VARCHAR(50),  -- Frequency of sample collection
+    result_structure VARCHAR(100),  -- Structure or format of the result
+    component_type VARCHAR(50),  -- Type of component in the wastewater (e.g., dissolved solids)
+    value DECIMAL(10, 2),  -- Measured value of the parameter
+    unit_of_measure VARCHAR(50),  -- Unit of measurement for the value
+    regulation VARCHAR(100)  -- Applicable regulatory standard or limit
+);
