@@ -1,7 +1,11 @@
 import React, { useState }  from 'react';
 import WaterQualityTable from './components/WaterQualityTable';
+import WasteWaterTable from './components/WasteWaterTable';
+import './styles/buttons.css';
 
 const App: React.FC = () => {
+
+  const [selectedTable, setSelectedTable] = useState<string>("");
 
   return (
     <div
@@ -13,9 +17,16 @@ const App: React.FC = () => {
         stream/lake water quality in relation to the quality of water at drinking inlets. 
         You can view graphs, data over various periods of time and post your own water quality risks within your community!
       </p>
+      <p>
+        To get started, select a table to view using the buttons below.
+      </p>
       
-      <h2>Water Quality Table</h2>
-      <WaterQualityTable/>
+      {/* We have buttons here to flip between tables.*/}
+      <button onClick={() => setSelectedTable("waterQuality")} className='main-button'>Water Quality</button>
+      <button onClick={() => setSelectedTable("wasteWater")} className='main-button'>Waste Water</button>
+
+      {selectedTable === "wasteWater" && <WasteWaterTable/>}
+      {selectedTable === "waterQuality" && <WaterQualityTable/>}
     </div>
   );
 };

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { deleteAllWaterData, getCombinedData, retrieveWaterDataFromDataService } from "../services/waterAPIService";
-import '../styles/table.css'
+import { deleteAllWaterQualityData, getWaterQualityData, retrieveWaterQualityDataFromDataService } from "../services/waterAPIService";
+import '../styles/table.css';
+import '../styles/buttons.css';
 
 const WaterQualityTable = () => {
     
@@ -9,13 +10,11 @@ const WaterQualityTable = () => {
   const [error, setError] = useState<string | null>(null);
   const [databaseUpdateTrigger, setDatabaseUpdateTrigger] = useState(0);
 
-  //IDK if to leave this in table, but we can for now
-  //Attach this to button in order to call python script. 
   //TODO: Remove this and related code when python script is updated to cron job or similar thingie
-  const getWaterDataFromService = async () => {
+  const getWaterQualityDataFromService = async () => {
     try{
       setLoading(true)
-      const response = await retrieveWaterDataFromDataService();
+      const response = await retrieveWaterQualityDataFromDataService();
       console.log(response);
       setDatabaseUpdateTrigger(prev => prev + 1);
     } catch (err){
@@ -26,26 +25,26 @@ const WaterQualityTable = () => {
     }
   }
 
-  const clearDatabase = async () => {
+  const clearDatabaseOfWaterQuality = async () => {
     try {
       setLoading(true)
-      const response = await deleteAllWaterData();
+      const response = await deleteAllWaterQualityData();
       console.log(response);
       setDatabaseUpdateTrigger(databaseUpdateTrigger + 1);
     } catch (err){
       console.error('Error deleting all notes:', err);
-      setError("Failed to clear the database")
+      setError("Failed to clear the database of water quality")
     } finally {
       setLoading(false);
     }
   }
 
+  //fetches the data from the BE/DB
   useEffect(() => {
       const fetchData = async () => {
         try {
           setLoading(true)
-          const fetchedData = await getCombinedData();
-          console.log('Fetched data:', fetchedData); // Log the fetched data
+          const fetchedData = await getWaterQualityData();
           if (Array.isArray(fetchedData)) {
             setData(fetchedData);
           } else {
@@ -63,8 +62,12 @@ const WaterQualityTable = () => {
 
     return (
       <>
-        <button onClick={getWaterDataFromService}>Fetch data from the Data Service</button>
-        <button onClick={clearDatabase}>Clear ALL DATA</button>
+        <h2>Water Quality Table</h2>
+        <br/>
+        
+        <button onClick={getWaterQualityDataFromService} className="main-button">Fetch Water Quality Data</button>
+        <button onClick={clearDatabaseOfWaterQuality} className="danger-button">Delete ALL Data</button>
+
         <div className="table-container">
           {loading && <p>Loading...</p>}
           {error && <p>An error occured! {error}</p>}
@@ -102,6 +105,7 @@ const WaterQualityTable = () => {
             <p>Sorry! There's currently no data to display. Try pulling some by clicking the above button!</p>
           )}
         </div>
+
       </>
     );
 
