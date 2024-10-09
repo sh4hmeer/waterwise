@@ -32,7 +32,7 @@ const WaterQualityTable = () => {
       console.log(response);
       setDatabaseUpdateTrigger(databaseUpdateTrigger + 1);
     } catch (err){
-      console.error('Error deleting all notes:', err);
+      console.error('Error deleting all water quality data:', err);
       setError("Failed to clear the database of water quality")
     } finally {
       setLoading(false);
@@ -48,11 +48,11 @@ const WaterQualityTable = () => {
           if (Array.isArray(fetchedData)) {
             setData(fetchedData);
           } else {
-            setError('Failed to fetch notes');
+            setError('Failed to fetch data');
           }
         } catch (err) {
-          console.error('Error fetching notes:', err);
-          setError('Failed to fetch notes');
+          setError('Failed to fetch data');
+          console.error('Error fetching data:', err);
         } finally {
           setLoading(false);
         }

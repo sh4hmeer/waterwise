@@ -52,8 +52,8 @@ const WasteWaterTable = () => {
             setError('Failed to fetch notes');
           }
         } catch (err) {
-          console.error('Error fetching notes:', err);
-          setError('Failed to fetch notes');
+          setError('Failed to fetch data');
+          console.error('Error fetching data:', err);
         } finally {
           setLoading(false);
         }
