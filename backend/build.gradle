@@ -46,9 +46,52 @@ test {
 
      }
 
+ }
+
+ task jacocoCsvReportToConsole {
+    dependsOn jacocoTestReport
+    doLast {
+        def csvReportFile = file("${buildDir}/reports/jacoco/test/jacocoTestReport.csv")
+        if (csvReportFile.exists()) {
+            // chunk 1: Display GROUP, PACKAGE, CLASS, and INSTRUCTION data
+            println "Section 1: Basic Information and Instructions"
+            println String.format("%-8s %-50s %-35s %-18s %-18s", 
+                                  "GROUP", "PACKAGE", "CLASS", "INSTR_MISS", "INSTR_COV")
+            println "-".repeat(150)
+            csvReportFile.eachLine { line, lineNumber ->
+                if (lineNumber > 1) { // skip the header row
+                    def values = line.split(',')
+                    println String.format("%-8s %-50s %-35s %-18s %-18s", 
+                                          values[0], values[1], values[2], values[3], values[4])
+                }
+            }
+            
+            println "\n"
+
+            // chunk 2: Display remaining data (BRANCH, LINE, COMPLEXITY, METHOD)
+            println "Section 2: Branches, Lines, Complexity, and Methods"
+            println String.format("%-15s %-15s %-12s %-12s %-15s %-15s %-14s %-14s", 
+                                  "BRANCH_MISS", "BRANCH_COV", "LINE_MISS", "LINE_COV", 
+                                  "COMP_MISS", "COMP_COV", "METH_MISS", "METH_COV")
+            println "-".repeat(150)
+            csvReportFile.eachLine { line, lineNumber ->
+                if (lineNumber > 1) { // skip the header row
+                    def values = line.split(',')
+                    println String.format("%-15s %-15s %-12s %-12s %-15s %-15s %-14s %-14s", 
+                                          values[5], values[6], values[7], values[8], 
+                                          values[9], values[10], values[11], values[12])
+                }
+            }
+        } else {
+            println "No JaCoCo CSV report file found."
+        }
+    }
 }
+
+test.finalizedBy jacocoCsvReportToConsole
 
 checkstyle {
     toolVersion = '10.12.4'
     configFile = file("config/checkstyle/checkstyle.xml")
 }
+
