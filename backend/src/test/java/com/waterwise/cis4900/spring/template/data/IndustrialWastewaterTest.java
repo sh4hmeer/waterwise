@@ -1,4 +1,4 @@
-package com.example.cis4900.spring.template.data;
+package com.waterwise.cis4900.spring.template.data;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import com.example.cis4900.spring.template.data.models.IndustrialWastewater;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.YearMonth;
 
 /*
 How to run the unit tests for developers:
@@ -27,7 +28,7 @@ public class IndustrialWastewaterTest {
         LocalDate sampleDate = LocalDate.now();
         industrialWastewater = new IndustrialWastewater(
             1, "Manufacturing", "Plant A", "COMP123", "Municipality A",
-            LocalDate.of(2023, 10,8), "Control Point A", "CP001", "Chemical A",
+            YearMonth.of(2023, 10), "Control Point A", "CP001", "Chemical A",
             "mg/L", "Monthly", "Structured", "Dissolved Solids",
             new BigDecimal("50.0"), "mg/L", "Regulation A"
         );
@@ -40,7 +41,7 @@ public class IndustrialWastewaterTest {
         String worksName = "Plant A";
         String companyCode = "COMP123";
         String municipality = "Municipality A";
-        LocalDate sampleDate = LocalDate.of(2023, 10,8);
+        YearMonth sampleDate = YearMonth.of(2023, 10);
         String controlPointName = "Control Point A";
         String controlPointId = "CP001";
         String parameterName = "Chemical A";
@@ -68,7 +69,7 @@ public class IndustrialWastewaterTest {
         assertEquals("Plant A", industrialWastewater.getWorksName(), "Works name should match");
         assertEquals("COMP123", industrialWastewater.getCompanyCode(), "Company code should match");
         assertEquals("Municipality A", industrialWastewater.getMunicipality(), "Municipality should match");
-        assertEquals(LocalDate.of(2023, 10,8), industrialWastewater.getSampleDate(), "Sample date should match");
+        assertEquals(YearMonth.of(2023, 10), industrialWastewater.getSampleDate(), "Sample date should match");
         assertEquals("Control Point A", industrialWastewater.getControlPointName(), "Control point name should match");
         assertEquals("CP001", industrialWastewater.getControlPointId(), "Control point ID should match");
         assertEquals("Chemical A", industrialWastewater.getParameterName(), "Parameter name should match");
@@ -88,7 +89,7 @@ public class IndustrialWastewaterTest {
         industrialWastewater.setWorksName("Plant B");
         industrialWastewater.setCompanyCode("COMP456");
         industrialWastewater.setMunicipality("Municipality B");
-        LocalDate sampleDate = LocalDate.of(2023, 11,7); // New sample date
+        YearMonth sampleDate = YearMonth.of(2023, 10); // New sample date
         industrialWastewater.setSampleDate(sampleDate);
         industrialWastewater.setControlPointName("Control Point B");
         industrialWastewater.setControlPointId("CP002");
