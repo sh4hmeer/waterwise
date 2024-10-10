@@ -1,4 +1,4 @@
-package com.example.cis4900.spring.template.data;
+package com.waterwise.cis4900.spring.template.data;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

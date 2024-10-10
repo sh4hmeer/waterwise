@@ -7,7 +7,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+// import java.time.LocalDate;
+import java.time.YearMonth;
 
 @Entity // This tells Hibernate to make a table out of this class
 @Table(name = "industrial_wastewater")
@@ -21,7 +22,7 @@ public class IndustrialWastewater {
     private String worksName;  // Name of the industrial facility
     private String companyCode;  // Unique code for the company
     private String municipality;  // Municipality where the facility is located
-    private LocalDate sampleDate;  // Date when the wastewater sample was taken
+    private YearMonth sampleDate;  // Date when the wastewater sample was taken
     private String controlPointName;  // Name of the sampling location within the facility
     private String controlPointId;  // Unique ID for the control point
     private String parameterName;  // Pollutant or substance being measured
@@ -38,7 +39,7 @@ public class IndustrialWastewater {
 
     // Constructor with fields
     public IndustrialWastewater(Integer id, String sector, String worksName, String companyCode, String municipality,
-                                LocalDate sampleDate, String controlPointName, String controlPointId, String parameterName,
+    YearMonth sampleDate, String controlPointName, String controlPointId, String parameterName,
                                 String parameterReportedAs, String frequency, String resultStructure, String componentType,
                                 BigDecimal value, String unitOfMeasure, String regulation) {
         this.id = id;
@@ -100,11 +101,11 @@ public class IndustrialWastewater {
         this.municipality = municipality;
     }
 
-    public LocalDate getSampleDate() {
+    public YearMonth getSampleDate() {
         return sampleDate;
     }
 
-    public void setSampleDate(LocalDate sampleDate) {
+    public void setSampleDate(YearMonth sampleDate) {
         this.sampleDate = sampleDate;
     }
 

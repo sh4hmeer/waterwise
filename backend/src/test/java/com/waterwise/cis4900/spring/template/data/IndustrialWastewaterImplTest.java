@@ -1,11 +1,12 @@
-package com.example.cis4900.spring.template.data;
+package com.waterwise.cis4900.spring.template.data;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.*;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+// import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -16,6 +17,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import com.example.cis4900.spring.template.data.IndustrialWastewaterServiceImpl;
 import com.example.cis4900.spring.template.data.dao.IndustrialWastewaterDao; // Updated import for IndustrialWastewaterDao
 import com.example.cis4900.spring.template.data.models.IndustrialWastewater; // Updated import for IndustrialWastewater
 
@@ -36,7 +38,7 @@ public class IndustrialWastewaterImplTest { // Updated class name
     public void testAddWastewaterData() {
         IndustrialWastewater newWastewater = new IndustrialWastewater(
             1, "Manufacturing", "ABC Works", "12345", "Guelph",
-            LocalDate.of(2023, 10, 8), "Main Point", "CP01", "pH", 
+            YearMonth.of(2023, 10), "Main Point", "CP01", "pH", 
             "mg/L", "Daily", "Raw", "Inflow", new BigDecimal("7.5"), 
             "mg/L", "Ontario Regulation 123"
         ); // Creating a new IndustrialWastewater object
@@ -53,7 +55,7 @@ public class IndustrialWastewaterImplTest { // Updated class name
     public void testGetWastewaterData() {
         IndustrialWastewater expectedWastewater = new IndustrialWastewater(
             1, "Manufacturing", "ABC Works", "12345", "Guelph",
-            LocalDate.of(2023, 10, 8), "Main Point", "CP01", "pH", 
+            YearMonth.of(2023, 10), "Main Point", "CP01", "pH", 
             "mg/L", "Daily", "Raw", "Inflow", new BigDecimal("7.5"), 
             "mg/L", "Ontario Regulation 123"
         );
@@ -71,7 +73,7 @@ public class IndustrialWastewaterImplTest { // Updated class name
     public void testUpdateWastewaterData() {
         IndustrialWastewater updatedWastewater = new IndustrialWastewater(
             1, "Manufacturing", "ABC Works", "12345", "Guelph",
-            LocalDate.of(2023, 10, 8), "Main Point", "CP01", "pH", 
+            YearMonth.of(2023, 10), "Main Point", "CP01", "pH", 
             "mg/L", "Daily", "Raw", "Inflow", new BigDecimal("7.5"), 
             "mg/L", "Ontario Regulation 123"
         );

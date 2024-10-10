@@ -1,4 +1,4 @@
-package com.example.cis4900.spring.template.data;
+package com.waterwise.cis4900.spring.template.data;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -18,6 +18,7 @@ import org.mockito.MockitoAnnotations;
 
 import com.example.cis4900.spring.template.data.dao.Datadao; // Updated import for DataDao
 import com.example.cis4900.spring.template.data.models.Data; // Updated import for Data
+import com.example.cis4900.spring.template.data.DataServiceImpl;
 
 public class DataServiceImplTest { // Updated class name to DataServiceImplTest
 
