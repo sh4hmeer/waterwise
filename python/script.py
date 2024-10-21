@@ -1,9 +1,6 @@
-from fastapi import FastAPI, HTTPException
 from decimal import Decimal
 from datetime import datetime
 import requests
-
-app = FastAPI()
 
 API_URL = 'http://backend:8080/api/data/add'
 
@@ -124,40 +121,31 @@ def add_wastewater_data_to_database(data):
     except requests.exceptions.RequestException as e:
         return False, f"Error adding data to database: {e}"
 
-@app.post('/python-api/water-quality/sync')
+# Function to sync both datasets
 def sync_water_quality():
-    try:
-        # Step 1: Fetch data from the data service
-        water_quality_data = fetch_inland_lake_drinking_water_quality_data()
+    # Step 1: Fetch data from the data service
+    water_quality_data = fetch_inland_lake_drinking_water_quality_data()
         
-        # Step 2: Transform data to adhere to schema
-        transformed_data = transform_data(water_quality_data)
+    # Step 2: Transform data to adhere to schema
+    transformed_data = transform_data(water_quality_data)
 
-        # Step 3: Add transformed data to the database
-        success, message = add_to_database(transformed_data)
+    # Step 3: Add transformed data to the database
+    return add_to_database(transformed_data)
 
-        if success:
-            return {'success': True, 'message': message}
-        else:
-            raise HTTPException(status_code=500, detail=message)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-
-@app.post('/python-api/wastewater/sync')
 def sync_wastewater():
-    try:
-        # Step 1: Fetch data from the data service
-        wastewater_data = fetch_wastewater_data()
+    # Step 1: Fetch data from the data service
+    wastewater_data = fetch_wastewater_data()
         
-        # Step 2: Transform data to adhere to schema
-        transformed_data = transform_wastewater_data(wastewater_data)
-        
-        # Step 3: Add transformed data to the database
-        success, message = add_wastewater_data_to_database(transformed_data)
+    # Step 2: Transform data to adhere to schema
+    transformed_data = transform_wastewater_data(wastewater_data)
+    
+    # Step 3: Add transformed data to the database
+    return add_wastewater_data_to_database(transformed_data)
 
-        if success:
-            return {'success': True, 'message': message}
-        else:
-            raise HTTPException(status_code=500, detail=message)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+if __name__ == '__main__':
+    # Run the sync tasks (this will be executed by the cron job)
+    water_quality_success, water_quality_message = sync_water_quality()
+    print(f"Water Quality Sync: {water_quality_message}")
+
+    wastewater_success, wastewater_message = sync_wastewater()
+    print(f"Wastewater Sync: {wastewater_message}")
