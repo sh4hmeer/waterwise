@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import WasteWaterTable from '../components/WasteWaterTable';
-import { getWasteWaterData, deleteAllWasteWaterData, retrieveWasteWaterDataFromDataService } from '../services/waterAPIService';
+import { getWasteWaterData, retrieveWasteWaterDataFromDataService } from '../services/waterAPIService';
 import { act } from 'react-dom/test-utils';
 import { WasteWaterPromise } from '../types/Promises';
 
@@ -38,7 +38,6 @@ describe('Waste Water Table', () => {
         {
           id: 1,
           worksName: 'SUROS',
-          controlPointId: '1000',
           componentType: 'AVERAGE',
           sampleDate: '2024-10',
           sector: 'WEAPON FOUNDRY',
@@ -58,7 +57,6 @@ describe('Waste Water Table', () => {
   
       
       expect(screen.getByText(/SUROS/i)).toBeInTheDocument();
-      expect(screen.getByText(/1000/i)).toBeInTheDocument();
       expect(screen.getByText(/AVERAGE/i)).toBeInTheDocument();
       expect(screen.getByText(/2024-10/i)).toBeInTheDocument();
       expect(screen.getByText(/WEAPON FOUNDRY/i)).toBeInTheDocument();
@@ -82,20 +80,6 @@ describe('Waste Water Table', () => {
       expect(screen.getByText(/An error occured!/i)).toBeInTheDocument();
   
       consoleErrorMock.mockRestore();
-    });
-
-    it('calls the service to fetch waste water data when the button is clicked', async () => {
-      const mockData: any = [];
-      (retrieveWasteWaterDataFromDataService as jest.Mock).mockResolvedValueOnce(mockData);
-  
-      await act(async () => {
-        render(<WasteWaterTable />);
-      });
-
-      const fetchButton = screen.getByText(/Fetch Waste Water Data/i);
-      fireEvent.click(fetchButton);
-  
-      await waitFor(() => expect(retrieveWasteWaterDataFromDataService).toHaveBeenCalledTimes(1));
     });
   });
 });

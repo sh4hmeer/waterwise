@@ -36,18 +36,52 @@
     font-size: 16px;
     transition: background-color 0.3s ease, transform 0.2s ease;
   }
-  
-  .danger-button:hover {
-    background-color: #c82333; /* Darker red on hover */
-    transform: scale(1.05); 
-  }
-  
-  .danger-button:active {
-    background-color: #bd2130; /* Even darker red on click */
-    transform: scale(0.98);
-  }
-  
-  .danger-button:focus {
-    outline: none;
-    box-shadow: 0 0 5px #dc3545;
-  }
+
+.danger-button:hover {
+  background-color: #c82333; /* Darker red on hover */
+  transform: scale(1.05); 
+}
+
+.danger-button:active {
+  background-color: #bd2130; /* Even darker red on click */
+  transform: scale(0.98);
+}
+
+.danger-button:focus {
+  outline: none;
+  box-shadow: 0 0 5px #dc3545;
+}
+
+.load-button-container {
+  margin-top: 20px; 
+  display: flex;
+  justify-content: center; 
+  width: 100%; 
+}
+
+.load-button {
+  background-color: #52b7b7;
+  color: white;
+  border-color: black;
+  padding: 10px 20px;
+  margin: 0px 10px 15px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.load-button:hover {
+  background-color: #397e76;
+  transform: scale(1.05);
+}
+
+.load-button:active {
+  background-color: #316e67;
+  transform: scale(0.98);
+}
+
+.load-button:focus {
+  outline: none;
+  box-shadow: 0 0 5px #52b7b7;
+}
