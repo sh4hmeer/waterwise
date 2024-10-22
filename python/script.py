@@ -2,13 +2,13 @@ from decimal import Decimal
 from datetime import datetime
 import requests
 
-API_URL = 'http://localhost:8080/api/data/add'
+API_URL = 'http://backend:8080/api/data/add'
 
-WASTE_WATER_API_URL = 'http://localhost:8080/api/wastewater/add'
+WASTE_WATER_API_URL = 'http://backend:8080/api/wastewater/add'
 
-DELETE_API_URL = 'http://localhost:8080/api/data/deleteAll'
+DELETE_API_URL = 'http://backend:8080/api/data/deleteAll'
 
-DELETE_WASTE_WATER_API_URL = 'http://localhost:8080/api/wastewater/deleteAll'
+DELETE_WASTE_WATER_API_URL = 'http://backend:8080/api/wastewater/deleteAll'
 
 def fetch_inland_lake_drinking_water_quality_data():
     try:
