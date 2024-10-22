@@ -18,7 +18,7 @@ public class Data {
     private Integer id;
 
     private String lakeName;  // Name of the lake where the sample was taken
-    private String stationCode;  // Station code for the sampling point
+    // Removed: private String stationCode;  // Station code for the sampling point, no longer part of schema
     private String stationName;  // Specific name or details of the station
     private LocalDate sampleDate;  // Sample date in YYYY-MM-DD format
 
@@ -45,15 +45,14 @@ public class Data {
     public Data() {}
 
     // Constructor with fields
-    public Data(Integer id, String lakeName, String stationCode, String stationName, LocalDate sampleDate,
-                        BigDecimal alkalinity, BigDecimal calcium, BigDecimal chloride, BigDecimal conductance,
-                        BigDecimal dic, BigDecimal doc, BigDecimal iron, BigDecimal potassium, BigDecimal magnesium,
-                        BigDecimal sodium, BigDecimal ammoniumAmmonia, BigDecimal nitrateNitrite, BigDecimal tkn,
-                        BigDecimal totalNitrogen, BigDecimal ph, BigDecimal totalPhosphorus, BigDecimal silicate,
-                        BigDecimal sulfate) {
+    public Data(Integer id, String lakeName, String stationName, LocalDate sampleDate,
+                BigDecimal alkalinity, BigDecimal calcium, BigDecimal chloride, BigDecimal conductance,
+                BigDecimal dic, BigDecimal doc, BigDecimal iron, BigDecimal potassium, BigDecimal magnesium,
+                BigDecimal sodium, BigDecimal ammoniumAmmonia, BigDecimal nitrateNitrite, BigDecimal tkn,
+                BigDecimal totalNitrogen, BigDecimal ph, BigDecimal totalPhosphorus, BigDecimal silicate,
+                BigDecimal sulfate) {
         this.id = id;
         this.lakeName = lakeName;
-        this.stationCode = stationCode;
         this.stationName = stationName;
         this.sampleDate = sampleDate;
         this.alkalinity = alkalinity;
@@ -76,7 +75,7 @@ public class Data {
         this.sulfate = sulfate;
     }
 
-    // Getters and setters
+    // Getters and setters (Note: Removed getter/setter for stationCode)
     public Integer getId() {
         return id;
     }
@@ -91,14 +90,6 @@ public class Data {
 
     public void setLakeName(String lakeName) {
         this.lakeName = lakeName;
-    }
-
-    public String getStationCode() {
-        return stationCode;
-    }
-
-    public void setStationCode(String stationCode) {
-        this.stationCode = stationCode;
     }
 
     public String getStationName() {

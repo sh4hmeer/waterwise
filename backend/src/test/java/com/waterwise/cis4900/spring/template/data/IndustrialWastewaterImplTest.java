@@ -37,9 +37,9 @@ public class IndustrialWastewaterImplTest { // Updated class name
     @Test
     public void testAddWastewaterData() {
         IndustrialWastewater newWastewater = new IndustrialWastewater(
-            1, "Manufacturing", "ABC Works", "12345", "Guelph",
-            YearMonth.of(2023, 10), "Main Point", "CP01", "pH", 
-            "mg/L", "Daily", "Raw", "Inflow", new BigDecimal("7.5"), 
+            1, "Manufacturing", "ABC Works", "Guelph",
+            YearMonth.of(2023, 10), "Main Point", "pH", 
+            "mg/L", "Daily", "Inflow", new BigDecimal("7.5"), 
             "mg/L", "Ontario Regulation 123"
         ); // Creating a new IndustrialWastewater object
 
@@ -54,9 +54,9 @@ public class IndustrialWastewaterImplTest { // Updated class name
     @Test
     public void testGetWastewaterData() {
         IndustrialWastewater expectedWastewater = new IndustrialWastewater(
-            1, "Manufacturing", "ABC Works", "12345", "Guelph",
-            YearMonth.of(2023, 10), "Main Point", "CP01", "pH", 
-            "mg/L", "Daily", "Raw", "Inflow", new BigDecimal("7.5"), 
+            1, "Manufacturing", "ABC Works", "Guelph",
+            YearMonth.of(2023, 10), "Main Point", "pH", 
+            "mg/L", "Daily", "Inflow", new BigDecimal("7.5"), 
             "mg/L", "Ontario Regulation 123"
         );
 
@@ -72,9 +72,9 @@ public class IndustrialWastewaterImplTest { // Updated class name
     @Test
     public void testUpdateWastewaterData() {
         IndustrialWastewater updatedWastewater = new IndustrialWastewater(
-            1, "Manufacturing", "ABC Works", "12345", "Guelph",
-            YearMonth.of(2023, 10), "Main Point", "CP01", "pH", 
-            "mg/L", "Daily", "Raw", "Inflow", new BigDecimal("7.5"), 
+            1, "Manufacturing", "ABC Works", "Guelph",
+            YearMonth.of(2023, 10), "Main Point", "pH", 
+            "mg/L", "Daily","Inflow", new BigDecimal("7.5"), 
             "mg/L", "Ontario Regulation 123"
         );
 

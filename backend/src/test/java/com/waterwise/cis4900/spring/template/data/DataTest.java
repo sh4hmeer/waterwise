@@ -26,14 +26,14 @@ public class DataTest {
     public void setUp() {
         // Initialize Note with default values
         LocalDate sampleDate = LocalDate.now();
-        data =new Data(1, "Lake Ontario", "STN001", "Main Station", LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), new BigDecimal("35.2"), new BigDecimal("12.8"), new BigDecimal("320.1"), new BigDecimal("10.0"), new BigDecimal("5.5"), new BigDecimal("150.2"), new BigDecimal("4.5"), new BigDecimal("22.3"), new BigDecimal("15.0"), new BigDecimal("0.75"), new BigDecimal("0.85"), new BigDecimal("1.5"), new BigDecimal("2.3"), new BigDecimal("7.8"), new BigDecimal("0.045"), new BigDecimal("8.2"), new BigDecimal("45.0"));
+        data =new Data(1, "Lake Ontario", "Main Station", LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), new BigDecimal("35.2"), new BigDecimal("12.8"), new BigDecimal("320.1"), new BigDecimal("10.0"), new BigDecimal("5.5"), new BigDecimal("150.2"), new BigDecimal("4.5"), new BigDecimal("22.3"), new BigDecimal("15.0"), new BigDecimal("0.75"), new BigDecimal("0.85"), new BigDecimal("1.5"), new BigDecimal("2.3"), new BigDecimal("7.8"), new BigDecimal("0.045"), new BigDecimal("8.2"), new BigDecimal("45.0"));
     }
     @Test
     public void testDataConstructor() {
         
         Integer id = 1;
         String lakeName = "Lake Ontario"; 
-        String stationCode = "STN001"; 
+        // String stationCode = "STN001"; 
         String stationName = "Main S=tation"; 
         LocalDate sampleDate = LocalDate.of(2023, 10, 8); // Sample date: October 8, 2023
 
@@ -55,7 +55,7 @@ public class DataTest {
         BigDecimal totalPhosphorus = new BigDecimal("0.045"); // Example value: 0.045 µg/L
         BigDecimal silicate = new BigDecimal("8.2"); // Example value: 8.2 mg/L
         BigDecimal sulfate = new BigDecimal("45.0"); // Example value: 45.0 mg/L
-        Data testData = new Data( id,lakeName,stationCode,stationName,sampleDate,alkalinity,calcium,chloride,conductance,dic,doc,iron,potassium,magnesium,sodium,ammoniumAmmonia,nitrateNitrite,tkn,totalNitrogen,ph,totalPhosphorus,silicate,sulfate
+        Data testData = new Data( id,lakeName,stationName,sampleDate,alkalinity,calcium,chloride,conductance,dic,doc,iron,potassium,magnesium,sodium,ammoniumAmmonia,nitrateNitrite,tkn,totalNitrogen,ph,totalPhosphorus,silicate,sulfate
 );
 
         assertNotNull(testData);
@@ -66,7 +66,7 @@ public class DataTest {
 
         assertEquals(1, data.getId(), "ID should match");
         assertEquals("Lake Ontario", data.getLakeName(), "Lake name should match");
-        assertEquals("STN001", data.getStationCode(), "Station code should match");
+        // assertEquals("STN001", data.getStationCode(), "Station code should match");
         assertEquals("Main Station", data.getStationName(), "Station name should match");
         assertEquals(LocalDate.of(2023, 10, 8), data.getSampleDate(), "Sample date should match");
         assertEquals(new BigDecimal("75.5"), data.getAlkalinity(), "Alkalinity should match");
@@ -94,7 +94,7 @@ public class DataTest {
 
     data.setId(2);
     data.setLakeName("Lake Superior");
-    data.setStationCode("STN002");
+    // data.setStationCode("STN002");
     data.setStationName("Secondary Station");
     LocalDate sampleDate = LocalDate.of(2023, 10, 9); // New sample date
     data.setSampleDate(sampleDate);
@@ -119,7 +119,7 @@ public class DataTest {
 
     assertEquals(2, data.getId(), "ID should match");
     assertEquals("Lake Superior", data.getLakeName(), "Lake name should match");
-    assertEquals("STN002", data.getStationCode(), "Station code should match");
+    // assertEquals("STN002", data.getStationCode(), "Station code should match");
     assertEquals("Secondary Station", data.getStationName(), "Station name should match");
     assertEquals(sampleDate, data.getSampleDate(), "Sample date should match");
     assertEquals(new BigDecimal("80.0"), data.getAlkalinity(), "Alkalinity should match");
