@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import WaterQualityTable from '../components/WaterQualityTable';
-import { deleteAllWaterQualityData, getWaterQualityData, retrieveWaterQualityDataFromDataService } from '../services/waterAPIService';
+import { getWaterQualityData, retrieveWaterQualityDataFromDataService } from '../services/waterAPIService';
 
 
 // Mock the API service functions
@@ -29,7 +29,6 @@ describe('Water Quality Table', () => {
         {
           id: 1,
           lakeName: "Blue Chalk Lake",
-          stationCode: "BC",
           sampleDate: "2016-05-02",
           ph: 6.39,
           conductance: 22.1,
@@ -45,7 +44,6 @@ describe('Water Quality Table', () => {
       await waitFor(() => expect(getWaterQualityData).toHaveBeenCalledTimes(1));
   
       expect(screen.getByText('Blue Chalk Lake')).toBeInTheDocument();
-      expect(screen.getByText('BC')).toBeInTheDocument();
       expect(screen.getByText('2016-05-02')).toBeInTheDocument();
       expect(screen.getByText('6.39')).toBeInTheDocument();
       expect(screen.getByText('22.1')).toBeInTheDocument();
@@ -79,30 +77,5 @@ describe('Water Quality Table', () => {
       // Restore console.error after test
       consoleErrorMock.mockRestore();
     });
-
-    it('calls retrieveWaterQualityDataFromDataService when fetch button is clicked', async () => {
-      (getWaterQualityData as jest.Mock).mockResolvedValueOnce([]);
-      (retrieveWaterQualityDataFromDataService as jest.Mock).mockResolvedValueOnce({});
-  
-      render(<WaterQualityTable />);
-  
-      const fetchButton = screen.getByText(/Fetch Water Quality Data/i);
-      fireEvent.click(fetchButton);
-  
-      await waitFor(() => expect(retrieveWaterQualityDataFromDataService).toHaveBeenCalledTimes(1));
-    });
-    
-    it('calls deleteAllWaterQualityData when delete button is clicked', async () => {
-      (getWaterQualityData as jest.Mock).mockResolvedValueOnce([]);
-      (deleteAllWaterQualityData as jest.Mock).mockResolvedValueOnce({});
-  
-      render(<WaterQualityTable />);
-  
-      const deleteButton = screen.getByText(/Delete ALL Data/i);
-      fireEvent.click(deleteButton);
-  
-      await waitFor(() => expect(deleteAllWaterQualityData).toHaveBeenCalledTimes(1));
-    });
-
   });
 });

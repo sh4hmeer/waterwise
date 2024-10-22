@@ -1,8 +1,6 @@
 import { 
     getWaterQualityData, 
     getWasteWaterData, 
-    deleteAllWaterQualityData, 
-    deleteAllWasteWaterData,
     retrieveWaterQualityDataFromDataService,
     retrieveWasteWaterDataFromDataService
   } from '../services/waterAPIService';
@@ -100,50 +98,6 @@ import {
   
         const result = await getWasteWaterData();
         expect(result).toEqual([]);
-      });
-    });
-  
-    describe('deleteAllWaterQualityData', () => {
-      it('should delete all water quality data successfully', async () => {
-        (global.fetch as jest.Mock).mockResolvedValueOnce({
-          ok: true,
-          text: jest.fn().mockResolvedValueOnce('All data deleted'),
-        });
-  
-        const result = await deleteAllWaterQualityData();
-        expect(result).toBe('All data deleted');
-        expect(global.fetch).toHaveBeenCalledWith('/api/data/deleteAll', { method: 'DELETE' });
-      });
-  
-      it('should throw an error when deletion fails', async () => {
-        (global.fetch as jest.Mock).mockResolvedValueOnce({
-          ok: false,
-          status: 500,
-        });
-  
-        await expect(deleteAllWaterQualityData()).rejects.toThrow('HTTP error! Status: 500');
-      });
-    });
-  
-    describe('deleteAllWasteWaterData', () => {
-      it('should delete all waste water data successfully', async () => {
-        (global.fetch as jest.Mock).mockResolvedValueOnce({
-          ok: true,
-          text: jest.fn().mockResolvedValueOnce('All data deleted'),
-        });
-  
-        const result = await deleteAllWasteWaterData();
-        expect(result).toBe('All data deleted');
-        expect(global.fetch).toHaveBeenCalledWith('/api/wastewater/deleteAll', { method: 'DELETE' });
-      });
-  
-      it('should throw an error when deletion fails', async () => {
-        (global.fetch as jest.Mock).mockResolvedValueOnce({
-          ok: false,
-          status: 500,
-        });
-  
-        await expect(deleteAllWasteWaterData()).rejects.toThrow('HTTP error! Status: 500');
       });
     });
   

@@ -38,46 +38,6 @@ export const getWasteWaterData = async (): Promise<WasteWaterPromise[]> => {
   }
 };
 
-
-
-//Clear the DB of water quality data
-export const deleteAllWaterQualityData = async () => {
-    console.log('Clearing Database at:', `${API_WATER}/deleteAll`);  // Log the full endpoint and note data
-    try {
-      const response = await fetch(`${API_WATER}/deleteAll`, {
-        method: 'DELETE',
-      });
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      const data: string = await response.text();
-      return data;
-    } catch (error) {
-      console.error('Error clearing database:', error);
-      throw error;
-    }
-};
-
-//Delete all DB entries for waste water
-export const deleteAllWasteWaterData = async () => {
-  console.log('Clearing Database at:', `${API_WASTE}/deleteAll`);
-  try {
-    const response = await fetch(`${API_WASTE}/deleteAll`, {
-      method: 'DELETE',
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-    const data: string = await response.text();
-    return data;
-  } catch (error) {
-    console.error('Error clearing database:', error);
-    throw error;
-  }
-};
-
-
-
 //Calls python script to retrieve water quality from the data service
 export const retrieveWaterQualityDataFromDataService = async () => {
     console.log('Retrieve notes from data service from:', `${API_PYTHON}/water-quality/sync`);  // Log the full endpoint and data
