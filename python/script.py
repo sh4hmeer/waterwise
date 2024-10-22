@@ -2,9 +2,13 @@ from decimal import Decimal
 from datetime import datetime
 import requests
 
-API_URL = 'http://backend:8080/api/data/add'
+API_URL = 'http://localhost:8080/api/data/add'
 
-WASTE_WATER_API_URL = 'http://backend:8080/api/wastewater/add'
+WASTE_WATER_API_URL = 'http://localhost:8080/api/wastewater/add'
+
+DELETE_API_URL = 'http://localhost:8080/api/data/deleteAll'
+
+DELETE_WASTE_WATER_API_URL = 'http://localhost:8080/api/wastewater/deleteAll'
 
 def fetch_inland_lake_drinking_water_quality_data():
     try:
@@ -66,7 +70,7 @@ def transform_data_entry(entry):
         "conductance": float(entry.get('Specific conductance (mcS/cm at 25C)')),
         "dic": float(entry.get('DIC (mg/L)')),
         "doc": float(entry.get('DOC (mg/L)')),
-        "iron": float(entry.get('Fe (mcg/L)')),
+        "iron": float(entry.get('Fe (mcg/L)')) if entry.get('Fe (mcg/L)') else 0.0,
         "potassium": float(entry.get('K (mg/L)')),
         "magnesium": float(entry.get('Mg (mg/L)')),
         "sodium": float(entry.get('Na (mg/L)')),
@@ -121,6 +125,28 @@ def add_wastewater_data_to_database(data):
     except requests.exceptions.RequestException as e:
         return False, f"Error adding data to database: {e}"
 
+def delete_all_data():
+    try:
+        response = requests.delete(DELETE_API_URL)
+        if response.status_code == 200:
+            print("All data deleted successfully.")
+        else:
+            print(f"Failed to delete data. Status code: {response.status_code}")
+            print(f"Response: {response.text}")
+    except requests.exceptions.RequestException as e:
+        print(f"An error occurred: {e}")
+
+def delete_all_wastewater_data():
+    try:
+        response = requests.delete(DELETE_WASTE_WATER_API_URL)
+        if response.status_code == 200:
+            print("All data deleted successfully.")
+        else:
+            print(f"Failed to delete data. Status code: {response.status_code}")
+            print(f"Response: {response.text}")
+    except requests.exceptions.RequestException as e:
+        print(f"An error occurred: {e}")
+
 # Function to sync both datasets
 def sync_water_quality():
     # Step 1: Fetch data from the data service
@@ -143,6 +169,10 @@ def sync_wastewater():
     return add_wastewater_data_to_database(transformed_data)
 
 if __name__ == '__main__':
+    # Delete existing data first
+    delete_all_data()
+    delete_all_wastewater_data()
+
     # Run the sync tasks (this will be executed by the cron job)
     water_quality_success, water_quality_message = sync_water_quality()
     print(f"Water Quality Sync: {water_quality_message}")
