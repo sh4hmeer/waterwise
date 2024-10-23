@@ -11,7 +11,7 @@ const HorizontalCards: React.FC = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        setLoading(true)
+        setLoading(true);
         const fetchedData = await getWaterQualityData();
         if (Array.isArray(fetchedData)) {
           setAverages(calculateAverages(fetchedData));
@@ -29,45 +29,43 @@ const HorizontalCards: React.FC = () => {
   }, []);
 
   return (
-    <Box display="flex" justifyContent="space-between" flexWrap="wrap" gap={2}>
-      {
-        averages && (
-          <>
-            <Card sx={{ minWidth: 275, flexGrow: 1 }}>
+    <Box display='flex' justifyContent='space-between' flexWrap='wrap' gap={2}>
+      {averages && (
+        <>
+          <Card sx={{ minWidth: 275, flexGrow: 1 }}>
             <CardContent>
-              <Typography variant="h5">Average pH</Typography>
-              <Typography variant="h6" color="text.secondary">
+              <Typography variant='h5'>Average pH</Typography>
+              <Typography variant='h6' color='text.secondary'>
                 {averages.averagePh.toFixed(2)}
               </Typography>
             </CardContent>
-            </Card>
-            <Card sx={{ minWidth: 275, flexGrow: 1 }}>
+          </Card>
+          <Card sx={{ minWidth: 275, flexGrow: 1 }}>
             <CardContent>
-              <Typography variant="h5">Average Conductance</Typography>
-              <Typography variant="h6" color="text.secondary">
-                {averages.averageConductance.toFixed(2)}
+              <Typography variant='h5'>Average Conductance</Typography>
+              <Typography variant='h6' color='text.secondary'>
+                {averages.averageConductance.toFixed(2)} µS/cm
               </Typography>
             </CardContent>
-            </Card>
-            <Card sx={{ minWidth: 275, flexGrow: 1 }}>
+          </Card>
+          <Card sx={{ minWidth: 275, flexGrow: 1 }}>
             <CardContent>
-              <Typography variant="h5">Average AmmoniumAmmonia</Typography>
-              <Typography variant="h6" color="text.secondary">
-                {averages.averageAmmoniumAmmonia.toFixed(2)}
+              <Typography variant='h5'>Average Ammonium/Ammonia</Typography>
+              <Typography variant='h6' color='text.secondary'>
+                {averages.averageAmmoniumAmmonia.toFixed(2)} mg/L
               </Typography>
             </CardContent>
-            </Card>
-            <Card sx={{ minWidth: 275, flexGrow: 1 }}>
+          </Card>
+          <Card sx={{ minWidth: 275, flexGrow: 1 }}>
             <CardContent>
-              <Typography variant="h5">Average Chloride</Typography>
-              <Typography variant="h6" color="text.secondary">
-                {averages.averageChloride.toFixed(2)}
+              <Typography variant='h5'>Average Chloride</Typography>
+              <Typography variant='h6' color='text.secondary'>
+                {averages.averageChloride.toFixed(2)} mg/L
               </Typography>
             </CardContent>
-            </Card>
-          </>          
-        )
-      }
+          </Card>
+        </>
+      )}
 
       {loading && <p>Loading...</p>}
       {error && <p>An error occured! {error}</p>}
