@@ -78,4 +78,50 @@ describe('Water Quality Table', () => {
       consoleErrorMock.mockRestore();
     });
   });
+  describe('Water Quality Load All Data functionality', () => {
+    it('loads all data when "Load All Data" button is clicked', async () => {
+      // Mock data with more than 50 entries
+      const mockData = Array.from({ length: 51 }, (_, index) => ({
+        id: index + 1,
+        lakeName: `Lake ${index + 1}`,
+        sampleDate: "2023-05-02",
+        ph: 7.0 + index / 100,
+        conductance: 20.0 + index,
+        alkalinity: 5.0 + index / 10,
+        chloride: 0.2 + index / 50,
+      }));
+ 
+ 
+      (getWaterQualityData as jest.Mock).mockResolvedValueOnce(mockData);
+      render(<WaterQualityTable />);
+      // Wait for the water quality table to be rendered
+      await waitFor(() => expect(getWaterQualityData).toHaveBeenCalledTimes(1));
+      // Verify initial row count (only first 50 rows should be shown initially)
+      const initialRowCount = screen.getAllByRole('row').length;
+      expect(initialRowCount).toBe(51); // Including header row
+ 
+ 
+      // Find and click the "Load All Data" button
+      const loadAllButton = screen.getByRole('button', { name: /Load All Data/i });
+      fireEvent.click(loadAllButton);
+ 
+ 
+      // Verify the row count after loading all data
+      const updatedRowCount = screen.getAllByRole('row').length;
+      expect(updatedRowCount).toBeGreaterThan(initialRowCount); // Full data should be loaded
+ 
+ 
+      // Find and click the "Collapse Data" button
+      const collapseButton = screen.getAllByRole('button', { name: /Collapse Data/i });
+ 
+ 
+      fireEvent.click(collapseButton[0]);
+      // Verify the row count is reduced back to the initial number (50 + header row)
+      const collapsedRowCount = screen.getAllByRole('row').length;
+      expect(collapsedRowCount).toBe(51); // Back to showing only 50 rows plus header row
+ 
+ 
+    });
+  });
+ 
 });
