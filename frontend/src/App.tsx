@@ -26,7 +26,7 @@ const App: React.FC = () => {
         <LineChartComponent />
 
         {!selectedTable && (
-          <p>
+          <p data-testid="to-get-started-text">
             To get started, select a table to view using the buttons below.
           </p>
         )}

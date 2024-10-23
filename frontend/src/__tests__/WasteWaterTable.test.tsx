@@ -28,7 +28,7 @@ describe('Waste Water Table', () => {
       });
       await waitFor(() => expect(getWasteWaterData).toHaveBeenCalledTimes(1));
   
-      expect(screen.getByText(/Sorry! There's currently no data to display/i)).toBeInTheDocument();
+      expect(screen.getByText(/Currently, there is no information to display for this table/i)).toBeInTheDocument();
     });
   });
 
@@ -77,7 +77,7 @@ describe('Waste Water Table', () => {
         await waitFor(() => expect(getWasteWaterData).toHaveBeenCalledTimes(1));
       });
 
-      expect(screen.getByText(/An error occured!/i)).toBeInTheDocument();
+      expect(screen.getByText(/An error occured with displaying the data/i)).toBeInTheDocument();
   
       consoleErrorMock.mockRestore();
     });

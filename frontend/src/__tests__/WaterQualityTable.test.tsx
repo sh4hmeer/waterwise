@@ -58,7 +58,7 @@ describe('Water Quality Table', () => {
 
       await waitFor(() => expect(getWaterQualityData).toHaveBeenCalledTimes(1));
 
-      expect(screen.getByText(/no data to display/i)).toBeInTheDocument();
+      expect(screen.getByText(/Currently, there is no information to display for this table/i)).toBeInTheDocument();
     });
   });
 
@@ -72,7 +72,7 @@ describe('Water Quality Table', () => {
       render(<WaterQualityTable />);
   
       await waitFor(() => expect(getWaterQualityData).toHaveBeenCalledTimes(1));
-      expect(screen.getByText(/An error occured!/i)).toBeInTheDocument();
+      expect(screen.getByText(/An error occured with displaying the data/i)).toBeInTheDocument();
 
       // Restore console.error after test
       consoleErrorMock.mockRestore();
