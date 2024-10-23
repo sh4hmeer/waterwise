@@ -36,7 +36,7 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
     @Test
     public void testAddData() {
         Data newData = new Data(
-            1, "Lake Ontario", "STN001", "Main Station", 
+            1, "Lake Ontario", "Main Station", 
             LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), 
             new BigDecimal("35.2"), new BigDecimal("12.8"), 
             new BigDecimal("320.1"), new BigDecimal("10.0"), 
@@ -60,7 +60,7 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
     @Test
     public void testGetData() {
         Data expectedData = new Data(
-            1, "Lake Ontario", "STN001", "Main Station", 
+            1, "Lake Ontario", "Main Station", 
             LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), 
             new BigDecimal("35.2"), new BigDecimal("12.8"), 
             new BigDecimal("320.1"), new BigDecimal("10.0"), 
@@ -85,7 +85,7 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
     @Test
     public void testUpdateData() {
         Data updatedData = new Data(
-            1, "Lake Ontario", "STN001", "Main Station", 
+            1, "Lake Ontario", "Main Station", 
             LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), 
             new BigDecimal("35.2"), new BigDecimal("12.8"), 
             new BigDecimal("320.1"), new BigDecimal("10.0"), 
