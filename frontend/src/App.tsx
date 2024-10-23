@@ -5,6 +5,7 @@ import WasteWaterTable from './components/WasteWaterTable';
 import LineChartComponent from './components/LineChartComponent';
 import HorizontalCards from './components/HorizontalCards';
 import './styles/buttons.css';
+import './styles/text.css';
 
 const App: React.FC = () => {
 
@@ -15,7 +16,10 @@ const App: React.FC = () => {
       className="App"
     >
       <Box sx={{ p: 1 }}>
-        <h1>Watershed Quality and Industrial Discharge Dashboard</h1>
+        <span>
+          <h1 className='main-header'>Watershed Quality and Industrial Discharge Dashboard</h1>
+        </span>
+
         <p>Maintaining safe and clean drinking water is an ever growing challenge. With the environmental industry struggling to track risk levels, 
           we will introduce WaterWise! WaterWise is a dashboard that will monitor and analyze industrial wastewater and 
           stream/lake water quality in relation to the quality of water at drinking inlets. 
@@ -23,6 +27,7 @@ const App: React.FC = () => {
         </p>
 
         <HorizontalCards />
+        <br/>
         <LineChartComponent />
 
         <p>
