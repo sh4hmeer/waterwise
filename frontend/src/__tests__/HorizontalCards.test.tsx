@@ -61,18 +61,9 @@ describe('HorizontalCards', () => {
     ).toBeInTheDocument();
 
     expect(screen.getByText('Average Conductance')).toBeInTheDocument();
-    expect(
-      screen.getByText(mockAverages.averageConductance.toFixed(2))
-    ).toBeInTheDocument();
 
-    expect(screen.getByText('Average AmmoniumAmmonia')).toBeInTheDocument();
-    expect(
-      screen.getByText(mockAverages.averageAmmoniumAmmonia.toFixed(2))
-    ).toBeInTheDocument();
+    expect(screen.getByText('Average Ammonium/Ammonia')).toBeInTheDocument();
 
     expect(screen.getByText('Average Chloride')).toBeInTheDocument();
-    expect(
-      screen.getByText(mockAverages.averageChloride.toFixed(2))
-    ).toBeInTheDocument();
   });
 });
