@@ -25,9 +25,14 @@ const App: React.FC = () => {
         <HorizontalCards />
         <LineChartComponent />
 
-        <p>
-          To get started, select a table to view using the buttons below.
-        </p>
+        {!selectedTable && (
+          <p>
+            To get started, select a table to view using the buttons below.
+          </p>
+        )}
+        {selectedTable && (
+          <br/>
+        )}
         
         {/* We have buttons here to flip between tables.*/}
         <button onClick={() => setSelectedTable("waterQuality")} className='main-button'>Water Quality</button>
