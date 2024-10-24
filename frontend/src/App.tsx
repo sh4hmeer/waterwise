@@ -30,9 +30,14 @@ const App: React.FC = () => {
         <br/>
         <LineChartComponent />
 
-        <p>
-          To get started, select a table to view using the buttons below.
-        </p>
+        {!selectedTable && (
+          <p data-testid="to-get-started-text">
+            To get started, select a table to view using the buttons below.
+          </p>
+        )}
+        {selectedTable && (
+          <br/>
+        )}
         
         {/* We have buttons here to flip between tables.*/}
         <button onClick={() => setSelectedTable("waterQuality")} className='main-button'>Water Quality</button>

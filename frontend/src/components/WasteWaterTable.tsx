@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import { getWasteWaterData} from "../services/waterAPIService";
 import '../styles/table.css';
 import '../styles/buttons.css';
+import Alert from "@mui/material/Alert";
+import TableContainer from "@mui/material/TableContainer";
+import { Paper, Table, TableHead, TableRow, TableCell, TableBody } from "@mui/material";
 
 const WasteWaterTable = () => {
   const [visibleData, setVisibleData] = useState<any[]>([]);
@@ -10,6 +13,15 @@ const WasteWaterTable = () => {
   const [showAll, setShowAll] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [databaseUpdateTrigger, setDatabaseUpdateTrigger] = useState(0);
+
+  const colHeaders = [
+    "Work Name",
+    "Component Type",
+    "Sample Date",
+    "Sector",
+    "Value",
+    "Frequency"
+  ]
 
   const loadMore = () => {
     setShowAll(true);
@@ -49,7 +61,11 @@ const WasteWaterTable = () => {
 
         <div className="table-container">
           {loading && <p>Loading...</p>}
-          {error && <p>An error occured! {error}</p>}
+          {error && (
+            <Alert severity="error">
+              An error occured with displaying the data: {error}
+            </Alert>
+          )}
 
           {showAll && !loading && !error && visibleData.length >= 50 && (
             <div className="load-button-container">
@@ -58,30 +74,41 @@ const WasteWaterTable = () => {
           )}
 
           {visibleData && visibleData.length > 0 && ( 
-            <table className="table-water-quality">
-              <thead>
-                <tr>
-                  <th className="table-header">Work Name</th>
-                  <th className="table-header">Component Type</th>
-                  <th className="table-header">Sample Date</th>
-                  <th className="table-header">Sector</th>
-                  <th className="table-header">Value</th>
-                  <th className="table-header">Frequency</th>
-                </tr>
-              </thead>
-              <tbody>
-                {visibleData.map((entry) => (
-                  <tr key={entry.id}>
-                    <td className="table-cell">{entry.worksName}</td>
-                    <td className="table-cell">{entry.componentType}</td>
-                    <td className="table-cell">{entry.sampleDate}</td>
-                    <td className="table-cell">{entry.sector}</td>
-                    <td className="table-cell">{`${entry.value}\n${entry.unitOfMeasure}`}</td>
-                    <td className="table-cell">{entry.frequency}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <TableContainer component={Paper} sx={{ mb: 2 }}>
+              <Table stickyHeader aria-label="water quality table">
+                <TableHead>
+                  <TableRow>
+                    {colHeaders.map((header, index) => (
+                      <TableCell 
+                      key={index}
+                      sx={{
+                        backgroundColor: '#333333',
+                        color: 'white',
+                        fontWeight: 'bold',
+                        '&.MuiTableCell-stickyHeader': {
+                          backgroundColor: '#333333',
+                        }
+                      }}
+                      >
+                        {header}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {visibleData.map((entry) => (
+                    <TableRow key={entry.id}>
+                      <TableCell>{entry.worksName}</TableCell>
+                      <TableCell>{entry.componentType}</TableCell>
+                      <TableCell>{entry.sampleDate}</TableCell>
+                      <TableCell>{entry.sector}</TableCell>
+                      <TableCell>{`${entry.value} ${entry.unitOfMeasure}`}</TableCell>
+                      <TableCell>{entry.frequency}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
           )}
 
           {!showAll && !loading && !error && visibleData.length >= 50 && (
@@ -97,7 +124,9 @@ const WasteWaterTable = () => {
           )}
 
           {data.length <= 0 && !loading && !error && (
-            <p>Sorry! There's currently no data to display. Try pulling some by clicking the above button!</p>
+            <Alert severity="info">
+              Currently, there is no information to display for this table. Try again later.
+            </Alert>
           )}
         </div>
       </>

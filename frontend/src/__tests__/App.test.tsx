@@ -14,7 +14,6 @@ describe('App component', () => {
   });
 
   it('renders the title', () => {
-    // Check if the title text is in the document
     const titleElement = screen.getByText(
       /Watershed Quality and Industrial Discharge Dashboard/i
     );
@@ -57,6 +56,18 @@ describe('App component', () => {
     fireEvent.click(wasteWaterButton);
     const wasteWaterTable = screen.getByTestId('waste-water-table');
     expect(wasteWaterTable).toBeInTheDocument();
+  });
+
+  it('Removes the "To get started" text when a table is selected:', () => {
+    const getStartedText = screen.getByTestId("to-get-started-text");
+    const waterQualityButton = screen.getByRole('button', { name: /Water Quality/i });
+    const wasteWaterButton = screen.getByRole('button', { name: /Waste Water/i });
+
+    expect(getStartedText).toBeInTheDocument();
+    fireEvent.click(waterQualityButton);
+    expect(getStartedText).not.toBeInTheDocument();
+    fireEvent.click(wasteWaterButton);
+    expect(getStartedText).not.toBeInTheDocument();
   });
 
   it('switches between tables when buttons are clicked', () => {
