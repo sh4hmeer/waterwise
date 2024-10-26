@@ -20,7 +20,7 @@ repositories {
 sonar {
  properties {
    property "sonar.projectName","sugrid_backend"
-   property "sonar.projectKey","sqp_a2f49156832594b67e0c59dcdfad83a2b2158b71"
+   property "sonar.projectKey","sugrid_backend"
    property "sonar.qualitygate.wait", true 
    property "sonar.sources", "src/main/java"
    property "sonar.java.binaries", "build/classes/java/main"

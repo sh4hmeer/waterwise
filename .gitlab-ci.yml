@@ -1,10 +1,10 @@
 variables:
-    SONAR_HOST_URL: "https://sonarqube.socs.uoguelph.ca"
-    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
-    GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
-    SONAR_BACKEND_TOKEN: "sqp_a2f49156832594b67e0c59dcdfad83a2b2158b71"
-    SONAR_FRONTEND_TOKEN: "sqp_f610657a71cffc78354b12f3fd3e2b5d39365989"
-    SONAR_FETCHER_TOKEN: "sqp_83f304c2d3c5e756c2fbab730da2720f6e0517c8"
+  SONAR_HOST_URL: 'https://sonarqube.socs.uoguelph.ca'
+  SONAR_USER_HOME: '${CI_PROJECT_DIR}/.sonar' # Defines the location of the analysis task cache
+  GIT_DEPTH: '0' # Tells git to fetch all the branches of the project, required by the analysis task
+  SONAR_BACKEND_TOKEN: 'sqp_a2f49156832594b67e0c59dcdfad83a2b2158b71'
+  SONAR_FRONTEND_TOKEN: 'sqp_f610657a71cffc78354b12f3fd3e2b5d39365989'
+  SONAR_FETCHER_TOKEN: 'sqp_83f304c2d3c5e756c2fbab730da2720f6e0517c8'
 
 stages:
   - build
@@ -73,7 +73,7 @@ sonar_analysis_backend:
   stage: sonar_analysis
   script:
     - cd backend
-    - gradle build -x checkstyleMain -x checkstyleTest sonar -Dsonar.login=$SONAR_BACKEND_TOKEN  #must build because sonar needs  binaries for parts of the analysis
+    - gradle build -x checkstyleMain -x checkstyleTest sonar -Dsonar.login=$SONAR_BACKEND_TOKEN #must build because sonar needs  binaries for parts of the analysis
   allow_failure: true
   # only:
   #   - main
@@ -84,14 +84,31 @@ sonar_analysis_frontend:
   stage: sonar_analysis
   script:
     - cd frontend
-    - npm install  # Install project dependencies
-    - npm run build  # Compile TypeScript to JavaScript
-    - sonar-scanner 
-        -Dsonar.projectKey=sugrid_frontend
-        -Dsonar.sources=. 
-        -Dsonar.host.url=$SONAR_HOST_URL 
-        -Dsonar.login=$SONAR_FRONTEND_TOKEN
-        -Dsonar.qualitygate.wait=true
+    - npm install # Install project dependencies
+    - npm run build # Compile TypeScript to JavaScript
+    - sonar-scanner
+      -Dsonar.projectKey=sugrid_frontend
+      -Dsonar.sources=.
+      -Dsonar.host.url=$SONAR_HOST_URL
+      -Dsonar.login=$SONAR_FRONTEND_TOKEN
+      -Dsonar.qualitygate.wait=true
+  allow_failure: true
+  # only:
+  #   - main
+  #   - branches
+
+sonar_analysis_fetcher:
+  image: sonarsource/sonar-scanner-cli:latest
+  stage: sonar_analysis
+  script:
+    - cd python
+    - pip install -r requirements.txt
+    - sonar-scanner
+      -Dsonar.projectKey=sugrid_fetcher
+      -Dsonar.sources=.
+      -Dsonar.host.url=$SONAR_HOST_URL
+      -Dsonar.login=$SONAR_FETCHER_TOKEN
+      -Dsonar.qualitygate.wait=true
   allow_failure: true
   # only:
   #   - main
