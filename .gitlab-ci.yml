@@ -1,5 +1,4 @@
 variables:
-
     SONAR_HOST_URL: "https://sonarqube.socs.uoguelph.ca"
     SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
     GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
@@ -76,9 +75,9 @@ sonar_analysis_backend:
     - cd backend
     - gradle build -x checkstyleMain -x checkstyleTest sonar -Dsonar.login=$SONAR_BACKEND_TOKEN  #must build because sonar needs  binaries for parts of the analysis
   allow_failure: true
-  only:
-    - main
-    - branches
+  # only:
+  #   - main
+  #   - branches
 
 sonar_analysis_frontend:
   image: sonarsource/sonar-scanner-cli:latest
@@ -94,5 +93,6 @@ sonar_analysis_frontend:
         -Dsonar.login=$SONAR_FRONTEND_TOKEN
         -Dsonar.qualitygate.wait=true
   allow_failure: true
-  only:
-    - main
+  # only:
+  #   - main
+  #   - branches
