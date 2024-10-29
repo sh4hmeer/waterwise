@@ -6,18 +6,37 @@ import logging
 # Configure logging
 logging.basicConfig(filename='/var/log/cron.log', level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-API_URL = 'http://backend:8080/api/data/add'
+API_URL = 'http://backend:8080/api/data/update'
 
-WASTE_WATER_API_URL = 'http://backend:8080/api/wastewater/add'
+WASTE_WATER_API_URL = 'http://backend:8080/api/wastewater/update'
 
-DELETE_API_URL = 'http://backend:8080/api/data/deleteAll'
+# Define the file path for the last fetch date
+fetch_date_file = "last_fetch_date.txt"
 
-DELETE_WASTE_WATER_API_URL = 'http://backend:8080/api/wastewater/deleteAll'
+# Function to read the last fetch date from a file
+def read_last_fetch_date(file_path):
+    try:
+        with open(file_path, "r") as file:
+            return file.read().strip()
+    except FileNotFoundError:
+        return None  # If the file doesn't exist, return None
+
+# Function to write the new fetch date to a file
+def write_last_fetch_date(file_path, fetch_date):
+    with open(file_path, "w") as file:
+        file.write(fetch_date)
+
+last_fetch_date = read_last_fetch_date(fetch_date_file) or "2024-10-29"
 
 def fetch_inland_lake_drinking_water_quality_data():
     try:
+        url = (
+            f"https://cis-data-service.socs.uoguelph.ca/data/Inland_Lake_Drinking_Water_Quality"
+            f"?after={last_fetch_date}"
+        )
+
         response = requests.get(
-            "https://cis-data-service.socs.uoguelph.ca/data/Inland_Lake_Drinking_Water_Quality",
+            url,
             headers={"Apikey": "uP6FcMmkuIxVMtjKTvBHOgGd0echs38L3OuoPRTh_84wvIq2CR2w7A"},
         )
 
@@ -30,8 +49,13 @@ def fetch_inland_lake_drinking_water_quality_data():
 
 def fetch_wastewater_data():
     try:
+        url = (
+            f"https://cis-data-service.socs.uoguelph.ca/data/Industrial_Wastewater_By_Facility"
+            f"?after={last_fetch_date}"
+        )
+
         response = requests.get(
-            "https://cis-data-service.socs.uoguelph.ca/data/Industrial_Wastewater_By_Facility",
+            url,
             headers={"Apikey": "uP6FcMmkuIxVMtjKTvBHOgGd0echs38L3OuoPRTh_84wvIq2CR2w7A"},
         )
 
@@ -109,47 +133,25 @@ def transform_wastewater_data_entry(data):
     
     return transformed_data
 
-def add_to_database(data):
+def update_data_in_database(data):
     try:
         for water_quality in data:
-            response = requests.post(API_URL, json=water_quality)
+            response = requests.put(API_URL, json=water_quality)
             response.raise_for_status()  # Raise error for bad status codes
 
-        return True, "Data added successfully!"
+        return True, "Data updated successfully!"
     except requests.exceptions.RequestException as e:
-        return False, f"Error adding data to database: {e}"
+        return False, f"Error updating data in database: {e}"
 
-def add_wastewater_data_to_database(data):
+def update_wastewater_data_in_database(data):
     try:
         for wastewater in data:
-            response = requests.post(WASTE_WATER_API_URL, json=wastewater)
+            response = requests.put(WASTE_WATER_API_URL, json=wastewater)
             response.raise_for_status()  # Raise error for bad status codes
 
-        return True, "Data added successfully!"
+        return True, "Data updated successfully!"
     except requests.exceptions.RequestException as e:
-        return False, f"Error adding data to database: {e}"
-
-def delete_all_data():
-    try:
-        response = requests.delete(DELETE_API_URL)
-        if response.status_code == 200:
-            print("All data deleted successfully.")
-        else:
-            print(f"Failed to delete data. Status code: {response.status_code}")
-            print(f"Response: {response.text}")
-    except requests.exceptions.RequestException as e:
-        print(f"An error occurred: {e}")
-
-def delete_all_wastewater_data():
-    try:
-        response = requests.delete(DELETE_WASTE_WATER_API_URL)
-        if response.status_code == 200:
-            print("All data deleted successfully.")
-        else:
-            print(f"Failed to delete data. Status code: {response.status_code}")
-            print(f"Response: {response.text}")
-    except requests.exceptions.RequestException as e:
-        print(f"An error occurred: {e}")
+        return False, f"Error updating data in database: {e}"
 
 # Function to sync both datasets
 def sync_water_quality():
@@ -159,8 +161,8 @@ def sync_water_quality():
     # Step 2: Transform data to adhere to schema
     transformed_data = transform_data(water_quality_data)
 
-    # Step 3: Add transformed data to the database
-    return add_to_database(transformed_data)
+    # Step 3: Update data in the database
+    return update_data_in_database(transformed_data)
 
 def sync_wastewater():
     # Step 1: Fetch data from the data service
@@ -169,15 +171,11 @@ def sync_wastewater():
     # Step 2: Transform data to adhere to schema
     transformed_data = transform_wastewater_data(wastewater_data)
     
-    # Step 3: Add transformed data to the database
-    return add_wastewater_data_to_database(transformed_data)
+    # Step 3: Update data in the database
+    return update_wastewater_data_in_database(transformed_data)
 
 if __name__ == '__main__':
     logging.info("Script started.")
-
-    # Delete existing data first
-    delete_all_data()
-    delete_all_wastewater_data()
 
     # Run the sync tasks (this will be executed by the cron job)
     water_quality_success, water_quality_message = sync_water_quality()
@@ -185,3 +183,7 @@ if __name__ == '__main__':
 
     wastewater_success, wastewater_message = sync_wastewater()
     logging.info(f"Wastewater Sync: {wastewater_message}")
+
+    # Update the last fetch date to today's date
+    new_fetch_date = datetime.now().strftime("%Y-%m-%d")
+    write_last_fetch_date(fetch_date_file, new_fetch_date)  # Save new date to file
