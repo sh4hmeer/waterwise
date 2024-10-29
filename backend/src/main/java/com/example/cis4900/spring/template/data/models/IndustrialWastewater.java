@@ -26,7 +26,7 @@ public class IndustrialWastewater {
     private String parameterName;  // Pollutant or substance being measured
     private String parameterReportedAs;  // How the parameter is expressed
     private String frequency;  // Frequency of sample collection
-    // Removed: private String resultStructure;  // Structure or format of the result
+    private String resultStructure;  // Structure or format of the result
     private String componentType;  // Type of component in the wastewater (e.g., dissolved solids)
     private BigDecimal value;  // Measured value of the parameter
     private String unitOfMeasure;  // Unit of measurement for the value
@@ -49,6 +49,7 @@ public class IndustrialWastewater {
         this.parameterName = parameterName;
         this.parameterReportedAs = parameterReportedAs;
         this.frequency = frequency;
+        this.resultStructure = resultStructure;  // Re-added field
         this.componentType = componentType;
         this.value = value;
         this.unitOfMeasure = unitOfMeasure;
@@ -126,6 +127,14 @@ public class IndustrialWastewater {
 
     public void setFrequency(String frequency) {
         this.frequency = frequency;
+    }
+
+    public String getResultStructure() {
+        return resultStructure;
+    }
+
+    public void setResultStructure(String resultStructure) {
+        this.resultStructure = resultStructure;
     }
 
     public String getComponentType() {
