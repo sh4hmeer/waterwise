@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import LineChartComponent from '../components/LineChartComponent';
+import LineChartComponent from '../components/WaterQualityLineChart';
 import { getWaterQualityData } from '../services/waterAPIService';
 
 jest.mock('../services/waterAPIService');
