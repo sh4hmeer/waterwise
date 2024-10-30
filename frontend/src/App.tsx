@@ -2,10 +2,11 @@ import React, { useState }  from 'react';
 import { Box } from '@mui/material';
 import WaterQualityTable from './components/WaterQualityTable';
 import WasteWaterTable from './components/WasteWaterTable';
-import LineChartComponent from './components/LineChartComponent';
+import WaterQualityLineChart from './components/WaterQualityLineChart';
 import HorizontalCards from './components/HorizontalCards';
 import './styles/buttons.css';
 import './styles/text.css';
+import WasteWaterLineChart from './components/WasteWaterLineChart';
 
 const App: React.FC = () => {
 
@@ -28,7 +29,9 @@ const App: React.FC = () => {
 
         <HorizontalCards />
         <br/>
-        <LineChartComponent />
+        <WaterQualityLineChart />
+        <br/>
+        <WasteWaterLineChart/>
 
         {!selectedTable && (
           <p data-testid="to-get-started-text">
