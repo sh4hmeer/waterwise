@@ -2,34 +2,81 @@ import React, { useEffect, useState } from "react";
 import { getWaterQualityData } from "../services/waterAPIService";
 import '../styles/table.css';
 import '../styles/buttons.css';
-import { Alert, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@mui/material";
+import { Alert, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, TableSortLabel } from "@mui/material";
+
+interface WaterQualityData {
+  id: string;
+  lakeName: string;
+  sampleDate: string;
+  ph: number;
+  conductance: number;
+  alkalinity: number;
+  chloride: number;
+}
+
+type Order = 'asc' | 'desc';
+type OrderBy = keyof Omit<WaterQualityData, 'id'>;
 
 const WaterQualityTable = () => {
-  const [visibleData, setVisibleData] = useState<any[]>([]);
   const [data, setData] = useState<any[]>([]);
-  const [showAll, setShowAll] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [databaseUpdateTrigger, setDatabaseUpdateTrigger] = useState(0);
+  const [page, setPage] = React.useState(0);
+  const [rowsPerPage, setRowsPerPage] = React.useState(25);
+  const [order, setOrder] = useState<Order>('asc');
+  const [orderBy, setOrderBy] = useState<OrderBy>('lakeName');
 
-  const colHeaders = [
-    "Lake Name",
-    "Sample Date",
-    "pH",
-    "Conductance",
-    "Alkalinity",
-    "Chloride"
-  ]
+  //Set up the headers for the columns, so in the table we can just loop over this array of objects
+  const colHeaders: { id: OrderBy; label: string; numeric: boolean }[] = [
+    { id: 'lakeName', label: 'Lake Name', numeric: false },
+    { id: 'sampleDate', label: 'Sample Date', numeric: false },
+    { id: 'ph', label: 'pH', numeric: true },
+    { id: 'conductance', label: 'Conductance', numeric: true },
+    { id: 'alkalinity', label: 'Alkalinity (mg/L)', numeric: true },
+    { id: 'chloride', label: 'Chloride (mg/L)', numeric: true }
+  ];
 
-
-  const loadMore = () => {
-    setShowAll(true);
-    setVisibleData(data);
+  const handleChangePage = (event: unknown, newPage: number) => {
+    setPage(newPage);
   };
 
-  const loadLess = () => {
-    setShowAll(false);
-    setVisibleData(data.slice(0,50));
+  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setRowsPerPage(+event.target.value);
+    setPage(0);
+  };
+
+  //determines if the user is asking for ascending or descending sort.
+  const handleRequestSort = (property: OrderBy) => {
+    const isAsc = (orderBy === property && order === 'asc');
+    setOrder(isAsc ? 'desc' : 'asc');
+    setOrderBy(property);
+  };
+  
+  //TODO: Re-type a litte, perhaps remove the ?: operators for standard if/else if it makes it more readable
+  //This sorts the data based on what the user wants, be it date, string or number
+  //This is called whenever we load the table (or update it)
+  const sortData = (data: WaterQualityData[]): WaterQualityData[] => {
+    return [...data].sort((a, b) => {
+      const aValue = a[orderBy];
+      const bValue = b[orderBy];
+
+      if (orderBy === 'sampleDate') {
+        return order === 'asc'
+          ? new Date(aValue).getTime() - new Date(bValue).getTime()
+          : new Date(bValue).getTime() - new Date(aValue).getTime();
+      }
+
+      if (typeof aValue === 'string' && typeof bValue === 'string') {
+        return order === 'asc'
+          ? aValue.localeCompare(bValue)
+          : bValue.localeCompare(aValue);
+      }
+
+      return order === 'asc'
+        ? (aValue as number) - (bValue as number)
+        : (bValue as number) - (aValue as number);
+    });
   };
 
   //fetches the data from the BE/DB
@@ -40,7 +87,6 @@ const WaterQualityTable = () => {
           const fetchedData = await getWaterQualityData();
           if (Array.isArray(fetchedData)) {
             setData(fetchedData);
-            setVisibleData(fetchedData.slice(0, 50));
           } else {
             setError('Failed to fetch data');
           }
@@ -66,60 +112,79 @@ const WaterQualityTable = () => {
             </Alert>
           )}
 
-          {showAll && !loading && !error && visibleData.length >= 50 && (
-            <div className="load-button-container">
-              <button className="load-button" onClick={loadLess}>Collapse Data</button>
-            </div>
-          )}
-
-          {visibleData && visibleData.length > 0 && ( 
-            <TableContainer component={Paper} sx={{ mb: 2 }}>
-              <Table stickyHeader aria-label="water quality table">
-                <TableHead>
-                  <TableRow>
-                    {colHeaders.map((header, index) => (
-                      <TableCell 
-                      key={index}
-                      sx={{
+          {data && data.length > 0 && ( 
+          <Paper sx={{ width: '100%', overflow: 'hidden' }}>
+          <TableContainer sx={{ maxHeight: 600 }}>
+            <Table stickyHeader data-testid="water-quality-table">
+              <TableHead>
+                <TableRow>
+                {colHeaders.map((header) => (
+                  <TableCell 
+                    key={header.id}
+                    data-testid={header.id}
+                    align={header.numeric ? 'right' : 'left'}
+                    sx={{
+                      backgroundColor: '#333333',
+                      color: 'white',
+                      fontWeight: 'bold',
+                      '&.MuiTableCell-stickyHeader': {
                         backgroundColor: '#333333',
-                        color: 'white',
-                        fontWeight: 'bold',
-                        '&.MuiTableCell-stickyHeader': {
-                          backgroundColor: '#333333',
-                        }
+                      }
+                    }}
+                  >
+                    <TableSortLabel
+                      active={orderBy === header.id}
+                      direction={orderBy === header.id ? order : 'asc'}
+                      onClick={() => handleRequestSort(header.id)}
+                      sx={{
+                        '& .MuiTableSortLabel-icon': {
+                          color: 'white !important',
+                        },
+                        '&.Mui-active': {
+                          color: 'white !important',
+                        },
+                        '&:hover': {
+                          color: 'white !important',
+                        },
                       }}
-                      >
-                        {header}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {visibleData.map((entry) => (
-                    <TableRow key={entry.id}>
-                      <TableCell>{entry.lakeName}</TableCell>
-                      <TableCell>{entry.sampleDate}</TableCell>
-                      <TableCell>{entry.ph}</TableCell>
-                      <TableCell>{entry.conductance}</TableCell>
-                      <TableCell>{entry.alkalinity}</TableCell>
-                      <TableCell>{entry.chloride}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
-          )}
+                    >
+                      {header.label}
+                    </TableSortLabel>                      
+                  </TableCell>
+                ))}
+                </TableRow>
+              </TableHead>
 
-          {!showAll && !loading && !error && visibleData.length >= 50 && (
-            <div className="load-button-container">
-              <button className="load-button" onClick={loadMore}>Load All Data</button>
-            </div>
-          )}
-          
-          {showAll && !loading && !error && visibleData.length >= 50 && (
-            <div className="load-button-container">
-              <button className="load-button" onClick={loadLess}>Collapse Data</button>
-            </div>
+              <TableBody>
+                {sortData(data)
+                  .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                  .map((entry) => {
+                    return (
+                      <TableRow key={entry.id}>
+                        <TableCell align="left">{entry.lakeName}</TableCell>
+                        <TableCell align="left">{entry.sampleDate}</TableCell>
+                        <TableCell align="right">{entry.ph}</TableCell>
+                        <TableCell align="right">{entry.conductance}</TableCell>
+                        <TableCell align="right">{entry.alkalinity}</TableCell>
+                        <TableCell align="right">{entry.chloride}</TableCell>
+                      </TableRow>
+                    );
+                  })}
+              </TableBody>
+            </Table>
+          </TableContainer>
+
+          <TablePagination
+            rowsPerPageOptions={[25, 50, 100, { label: 'All', value: -1 }]}
+            component="div"
+            count={data.length}
+            rowsPerPage={rowsPerPage}
+            page={page}
+            onPageChange={handleChangePage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+            data-testid={"water-quality-pagination-bar"}
+          />
+          </Paper>
           )}
           
           {data.length <= 0 && !loading && !error &&(
@@ -128,7 +193,6 @@ const WaterQualityTable = () => {
             </Alert>
           )}
         </div>
-
       </>
     );
 
