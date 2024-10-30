@@ -5,7 +5,7 @@ import {
 import { Card, CardContent } from '@mui/material';
 import { getWaterQualityData } from '../services/waterAPIService';
 
-const LineChartComponent = () => {
+const WaterQualityLineChart = () => {
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -56,4 +56,4 @@ const LineChartComponent = () => {
   );
 };
 
-export default LineChartComponent;
+export default WaterQualityLineChart;
