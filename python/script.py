@@ -51,13 +51,8 @@ def fetch_inland_lake_drinking_water_quality_data():
 
 def fetch_wastewater_data():
     try:
-        url = (
-            f"https://cis-data-service.socs.uoguelph.ca/data/Industrial_Wastewater_By_Facility"
-            f"?after={last_fetch_date}"
-        )
-
         response = requests.get(
-            url,
+            "https://cis-data-service.socs.uoguelph.ca/data/Industrial_Wastewater_By_Facility",
             headers={"Apikey": "uP6FcMmkuIxVMtjKTvBHOgGd0echs38L3OuoPRTh_84wvIq2CR2w7A"},
         )
 
