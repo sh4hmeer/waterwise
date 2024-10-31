@@ -40,3 +40,10 @@ p {
   margin: 20px;
   letter-spacing: 0.4px; 
 }
+.blue-box {
+  border: 1px solid #00498D; /* Blue border */
+  padding: 15px; /* Space inside the border */
+  border-radius: 5px; /* Rounded corners */
+  background-color: #9bc5f3d2; /* Light blue background for contrast */
+  margin: 20px 0; /* Margin for spacing */
+}
