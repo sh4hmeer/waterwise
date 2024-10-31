@@ -12,7 +12,7 @@ const App: React.FC = () => {
   const [selectedOption, setselectedOption] = useState<string>("");
 
   return (
-    <div className="App" style={{ backgroundColor: '#d0d0d0', minHeight: '100vh' }}>
+    <div className="App" style={{ backgroundColor: '#f8f8f8', minHeight: '100vh' }}>
       <Box sx={{ p: 1 }}> 
         <span>
           <h1 className='main-header'>Watershed Quality and Industrial Discharge Dashboard</h1>
@@ -54,7 +54,7 @@ const App: React.FC = () => {
         {selectedOption === "WasteWaterChart" && (
           <>
             <Box sx={{ mt: 2 }}></Box>
-            <HorizontalCards />
+          
             <WasteWaterLineChart />
           </>
         )}
