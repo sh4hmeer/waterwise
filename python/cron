@@ -1,1 +1,1 @@
-39 19 * * * /usr/local/bin/python3 /usr/app/script.py
+44 19 * * * /usr/local/bin/python3 /usr/app/script.py
