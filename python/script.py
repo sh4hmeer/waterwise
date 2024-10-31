@@ -8,7 +8,9 @@ logging.basicConfig(filename='/var/log/cron.log', level=logging.INFO, format='%(
 
 API_URL = 'http://backend:8080/api/data/update'
 
-WASTE_WATER_API_URL = 'http://backend:8080/api/wastewater/update'
+WASTE_WATER_API_URL = 'http://backend:8080/api/wastewater/add'
+
+DELETE_WASTE_WATER_API_URL = 'http://backend:8080/api/wastewater/deleteAll'
 
 # Define the file path for the last fetch date
 fetch_date_file = "last_fetch_date.txt"
@@ -143,15 +145,15 @@ def update_data_in_database(data):
     except requests.exceptions.RequestException as e:
         return False, f"Error updating data in database: {e}"
 
-def update_wastewater_data_in_database(data):
+def add_wastewater_data_to_database(data):
     try:
         for wastewater in data:
-            response = requests.put(WASTE_WATER_API_URL, json=wastewater)
+            response = requests.post(WASTE_WATER_API_URL, json=wastewater)
             response.raise_for_status()  # Raise error for bad status codes
 
-        return True, "Data updated successfully!"
+        return True, "Data added successfully!"
     except requests.exceptions.RequestException as e:
-        return False, f"Error updating data in database: {e}"
+        return False, f"Error adding data in database: {e}"
 
 # Function to sync both datasets
 def sync_water_quality():
@@ -171,11 +173,25 @@ def sync_wastewater():
     # Step 2: Transform data to adhere to schema
     transformed_data = transform_wastewater_data(wastewater_data)
     
-    # Step 3: Update data in the database
-    return update_wastewater_data_in_database(transformed_data)
+    # Step 3: Add transformed data to the database
+    return add_wastewater_data_to_database(transformed_data)
+
+def delete_all_wastewater_data():
+    try:
+        response = requests.delete(DELETE_WASTE_WATER_API_URL)
+        if response.status_code == 200:
+            print("All data deleted successfully.")
+        else:
+            print(f"Failed to delete data. Status code: {response.status_code}")
+            print(f"Response: {response.text}")
+    except requests.exceptions.RequestException as e:
+        print(f"An error occurred: {e}")
+        return False, f"Error updating data in database: {e}"
 
 if __name__ == '__main__':
     logging.info("Script started.")
+
+    delete_all_wastewater_data()
 
     # Run the sync tasks (this will be executed by the cron job)
     water_quality_success, water_quality_message = sync_water_quality()
