@@ -56,7 +56,6 @@ public class IndustrialWastewater {
         this.regulation = regulation;
     }
 
-    // Getters and setters (Note: Removed getters/setters for controlPointId and resultStructure)
     public Integer getId() {
         return id;
     }

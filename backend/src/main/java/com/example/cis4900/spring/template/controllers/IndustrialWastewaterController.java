@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -26,37 +25,37 @@ public class IndustrialWastewaterController {
     }
 
     @PostMapping("/add")
-    private @ResponseBody String addWastewaterData(@RequestBody IndustrialWastewater newWastewaterData) {
+    public String addWastewaterData(@RequestBody IndustrialWastewater newWastewaterData) {
         return wastewaterServices.addWastewaterData(newWastewaterData);
     }
 
     @GetMapping("/get/{id}")
-    private @ResponseBody IndustrialWastewater getWastewaterData(@PathVariable Integer id) {
+    public IndustrialWastewater getWastewaterData(@PathVariable Integer id) {
         return wastewaterServices.getWastewaterData(id);
     }
 
     @PutMapping("/update")
-    private @ResponseBody String updateWastewaterData(@RequestBody IndustrialWastewater updatedWastewaterData) {
+    public String updateWastewaterData(@RequestBody IndustrialWastewater updatedWastewaterData) {
         return wastewaterServices.updateWastewaterData(updatedWastewaterData);
     }
 
     @DeleteMapping("/delete/{id}")
-    private @ResponseBody String deleteWastewaterData(@PathVariable Integer id) {
+    public String deleteWastewaterData(@PathVariable Integer id) {
         return wastewaterServices.deleteWastewaterData(id);
     }
 
     @DeleteMapping("/deleteAll")
-    private @ResponseBody String deleteAllWastewaterData() {
+    public String deleteAllWastewaterData() {
         return wastewaterServices.deleteAllWastewaterData();
     }
 
     @GetMapping("/all")
-    private @ResponseBody Iterable<IndustrialWastewater> allWastewaterData() {
+    public Iterable<IndustrialWastewater> allWastewaterData() {
         return wastewaterServices.allWastewaterData();
     }
 
     @GetMapping("/count")
-    private @ResponseBody Integer countWastewaterData() {
+    public Integer countWastewaterData() {
         return wastewaterServices.countWastewaterData();
     }
 }
