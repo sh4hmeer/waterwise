@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.*;
 
 import java.math.BigDecimal;
-// import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +20,7 @@ import com.example.cis4900.spring.template.data.IndustrialWastewaterServiceImpl;
 import com.example.cis4900.spring.template.data.dao.IndustrialWastewaterDao; // Updated import for IndustrialWastewaterDao
 import com.example.cis4900.spring.template.data.models.IndustrialWastewater; // Updated import for IndustrialWastewater
 
-public class IndustrialWastewaterImplTest { // Updated class name
+class IndustrialWastewaterImplTest { // Updated class name
 
     @Mock
     private IndustrialWastewaterDao wastewaterDao; // Updated variable name
@@ -35,7 +34,7 @@ public class IndustrialWastewaterImplTest { // Updated class name
     }
 
     @Test
-    public void testAddWastewaterData() {
+    void testAddWastewaterData() {
         IndustrialWastewater newWastewater = new IndustrialWastewater(
             1, "Manufacturing", "ABC Works", "Guelph",
             YearMonth.of(2023, 10), "Main Point", "pH", 
@@ -52,7 +51,7 @@ public class IndustrialWastewaterImplTest { // Updated class name
     }
 
     @Test
-    public void testGetWastewaterData() {
+    void testGetWastewaterData() {
         IndustrialWastewater expectedWastewater = new IndustrialWastewater(
             1, "Manufacturing", "ABC Works", "Guelph",
             YearMonth.of(2023, 10), "Main Point", "pH", 
@@ -70,7 +69,7 @@ public class IndustrialWastewaterImplTest { // Updated class name
     }
 
     @Test
-    public void testUpdateWastewaterData() {
+    void testUpdateWastewaterData() {
         IndustrialWastewater updatedWastewater = new IndustrialWastewater(
             1, "Manufacturing", "ABC Works", "Guelph",
             YearMonth.of(2023, 10), "Main Point", "pH", 
@@ -87,7 +86,7 @@ public class IndustrialWastewaterImplTest { // Updated class name
     }
 
     @Test
-    public void testDeleteWastewaterData() {
+    void testDeleteWastewaterData() {
         Integer id = 1;
 
         String result = wastewaterService.deleteWastewaterData(id); // Updated method call
@@ -97,7 +96,7 @@ public class IndustrialWastewaterImplTest { // Updated class name
     }
 
     @Test
-    public void testAllWastewaterData() {
+    void testAllWastewaterData() {
         List<IndustrialWastewater> expectedWastewaterList = new ArrayList<>();
         when(wastewaterDao.findAll()).thenReturn(expectedWastewaterList);
 
@@ -109,7 +108,7 @@ public class IndustrialWastewaterImplTest { // Updated class name
     }
 
     @Test
-    public void testCountWastewaterData() {
+    void testCountWastewaterData() {
         Integer expectedCount = 5;
         when(wastewaterDao.getCount()).thenReturn(expectedCount);
 

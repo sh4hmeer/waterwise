@@ -17,7 +17,7 @@ How to run the unit tests for developers:
 
 */
 
-public class DataTest {
+class DataTest {
 
     private Data data;
 
@@ -25,15 +25,13 @@ public class DataTest {
     @BeforeEach
     public void setUp() {
         // Initialize Note with default values
-        LocalDate sampleDate = LocalDate.now();
-        data =new Data(1, "Lake Ontario", "Main Station", LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), new BigDecimal("35.2"), new BigDecimal("12.8"), new BigDecimal("320.1"), new BigDecimal("10.0"), new BigDecimal("5.5"), new BigDecimal("150.2"), new BigDecimal("4.5"), new BigDecimal("22.3"), new BigDecimal("15.0"), new BigDecimal("0.75"), new BigDecimal("0.85"), new BigDecimal("1.5"), new BigDecimal("2.3"), new BigDecimal("7.8"), new BigDecimal("0.045"), new BigDecimal("8.2"), new BigDecimal("45.0"));
+        data = new Data(1, "Lake Ontario", "Main Station", LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), new BigDecimal("35.2"), new BigDecimal("12.8"), new BigDecimal("320.1"), new BigDecimal("10.0"), new BigDecimal("5.5"), new BigDecimal("150.2"), new BigDecimal("4.5"), new BigDecimal("22.3"), new BigDecimal("15.0"), new BigDecimal("0.75"), new BigDecimal("0.85"), new BigDecimal("1.5"), new BigDecimal("2.3"), new BigDecimal("7.8"), new BigDecimal("0.045"), new BigDecimal("8.2"), new BigDecimal("45.0"));
     }
     @Test
-    public void testDataConstructor() {
+    void testDataConstructor() {
         
         Integer id = 1;
         String lakeName = "Lake Ontario"; 
-        // String stationCode = "STN001"; 
         String stationName = "Main S=tation"; 
         LocalDate sampleDate = LocalDate.of(2023, 10, 8); // Sample date: October 8, 2023
 
@@ -62,11 +60,10 @@ public class DataTest {
     }
 
     @Test
-    public void testDataGetters() {
+    void testDataGetters() {
 
         assertEquals(1, data.getId(), "ID should match");
         assertEquals("Lake Ontario", data.getLakeName(), "Lake name should match");
-        // assertEquals("STN001", data.getStationCode(), "Station code should match");
         assertEquals("Main Station", data.getStationName(), "Station name should match");
         assertEquals(LocalDate.of(2023, 10, 8), data.getSampleDate(), "Sample date should match");
         assertEquals(new BigDecimal("75.5"), data.getAlkalinity(), "Alkalinity should match");
@@ -90,55 +87,52 @@ public class DataTest {
     }
 
     @Test
-    public void testDataSetters() {
+    void testDataSetters() {
+        data.setId(2);
+        data.setLakeName("Lake Superior");
+        data.setStationName("Secondary Station");
+        LocalDate sampleDate = LocalDate.of(2023, 10, 9); // New sample date
+        data.setSampleDate(sampleDate);
+        data.setAlkalinity(new BigDecimal("80.0"));
+        data.setCalcium(new BigDecimal("40.0"));
+        data.setChloride(new BigDecimal("15.0"));
+        data.setConductance(new BigDecimal("330.0"));
+        data.setDic(new BigDecimal("12.0"));
+        data.setDoc(new BigDecimal("6.0"));
+        data.setIron(new BigDecimal("160.0"));
+        data.setPotassium(new BigDecimal("5.0"));
+        data.setMagnesium(new BigDecimal("25.0"));
+        data.setSodium(new BigDecimal("20.0"));
+        data.setAmmoniumAmmonia(new BigDecimal("0.80"));
+        data.setNitrateNitrite(new BigDecimal("0.90"));
+        data.setTkn(new BigDecimal("1.8"));
+        data.setTotalNitrogen(new BigDecimal("2.5"));
+        data.setPh(new BigDecimal("8.0"));
+        data.setTotalPhosphorus(new BigDecimal("0.050"));
+        data.setSilicate(new BigDecimal("9.0"));
+        data.setSulfate(new BigDecimal("50.0"));
 
-    data.setId(2);
-    data.setLakeName("Lake Superior");
-    // data.setStationCode("STN002");
-    data.setStationName("Secondary Station");
-    LocalDate sampleDate = LocalDate.of(2023, 10, 9); // New sample date
-    data.setSampleDate(sampleDate);
-    data.setAlkalinity(new BigDecimal("80.0"));
-    data.setCalcium(new BigDecimal("40.0"));
-    data.setChloride(new BigDecimal("15.0"));
-    data.setConductance(new BigDecimal("330.0"));
-    data.setDic(new BigDecimal("12.0"));
-    data.setDoc(new BigDecimal("6.0"));
-    data.setIron(new BigDecimal("160.0"));
-    data.setPotassium(new BigDecimal("5.0"));
-    data.setMagnesium(new BigDecimal("25.0"));
-    data.setSodium(new BigDecimal("20.0"));
-    data.setAmmoniumAmmonia(new BigDecimal("0.80"));
-    data.setNitrateNitrite(new BigDecimal("0.90"));
-    data.setTkn(new BigDecimal("1.8"));
-    data.setTotalNitrogen(new BigDecimal("2.5"));
-    data.setPh(new BigDecimal("8.0"));
-    data.setTotalPhosphorus(new BigDecimal("0.050"));
-    data.setSilicate(new BigDecimal("9.0"));
-    data.setSulfate(new BigDecimal("50.0"));
-
-    assertEquals(2, data.getId(), "ID should match");
-    assertEquals("Lake Superior", data.getLakeName(), "Lake name should match");
-    // assertEquals("STN002", data.getStationCode(), "Station code should match");
-    assertEquals("Secondary Station", data.getStationName(), "Station name should match");
-    assertEquals(sampleDate, data.getSampleDate(), "Sample date should match");
-    assertEquals(new BigDecimal("80.0"), data.getAlkalinity(), "Alkalinity should match");
-    assertEquals(new BigDecimal("40.0"), data.getCalcium(), "Calcium should match");
-    assertEquals(new BigDecimal("15.0"), data.getChloride(), "Chloride should match");
-    assertEquals(new BigDecimal("330.0"), data.getConductance(), "Conductance should match");
-    assertEquals(new BigDecimal("12.0"), data.getDic(), "DIC should match");
-    assertEquals(new BigDecimal("6.0"), data.getDoc(), "DOC should match");
-    assertEquals(new BigDecimal("160.0"), data.getIron(), "Iron should match");
-    assertEquals(new BigDecimal("5.0"), data.getPotassium(), "Potassium should match");
-    assertEquals(new BigDecimal("25.0"), data.getMagnesium(), "Magnesium should match");
-    assertEquals(new BigDecimal("20.0"), data.getSodium(), "Sodium should match");
-    assertEquals(new BigDecimal("0.80"), data.getAmmoniumAmmonia(), "Ammonium should match");
-    assertEquals(new BigDecimal("0.90"), data.getNitrateNitrite(), "Nitrate should match");
-    assertEquals(new BigDecimal("1.8"), data.getTkn(), "TKN should match");
-    assertEquals(new BigDecimal("2.5"), data.getTotalNitrogen(), "Total Nitrogen should match");
-    assertEquals(new BigDecimal("8.0"), data.getPh(), "pH should match");
-    assertEquals(new BigDecimal("0.050"), data.getTotalPhosphorus(), "Total Phosphorus should match");
-    assertEquals(new BigDecimal("9.0"), data.getSilicate(), "Silicate should match");
-    assertEquals(new BigDecimal("50.0"), data.getSulfate(), "Sulfate should match");
+        assertEquals(2, data.getId(), "ID should match");
+        assertEquals("Lake Superior", data.getLakeName(), "Lake name should match");
+        assertEquals("Secondary Station", data.getStationName(), "Station name should match");
+        assertEquals(sampleDate, data.getSampleDate(), "Sample date should match");
+        assertEquals(new BigDecimal("80.0"), data.getAlkalinity(), "Alkalinity should match");
+        assertEquals(new BigDecimal("40.0"), data.getCalcium(), "Calcium should match");
+        assertEquals(new BigDecimal("15.0"), data.getChloride(), "Chloride should match");
+        assertEquals(new BigDecimal("330.0"), data.getConductance(), "Conductance should match");
+        assertEquals(new BigDecimal("12.0"), data.getDic(), "DIC should match");
+        assertEquals(new BigDecimal("6.0"), data.getDoc(), "DOC should match");
+        assertEquals(new BigDecimal("160.0"), data.getIron(), "Iron should match");
+        assertEquals(new BigDecimal("5.0"), data.getPotassium(), "Potassium should match");
+        assertEquals(new BigDecimal("25.0"), data.getMagnesium(), "Magnesium should match");
+        assertEquals(new BigDecimal("20.0"), data.getSodium(), "Sodium should match");
+        assertEquals(new BigDecimal("0.80"), data.getAmmoniumAmmonia(), "Ammonium should match");
+        assertEquals(new BigDecimal("0.90"), data.getNitrateNitrite(), "Nitrate should match");
+        assertEquals(new BigDecimal("1.8"), data.getTkn(), "TKN should match");
+        assertEquals(new BigDecimal("2.5"), data.getTotalNitrogen(), "Total Nitrogen should match");
+        assertEquals(new BigDecimal("8.0"), data.getPh(), "pH should match");
+        assertEquals(new BigDecimal("0.050"), data.getTotalPhosphorus(), "Total Phosphorus should match");
+        assertEquals(new BigDecimal("9.0"), data.getSilicate(), "Silicate should match");
+        assertEquals(new BigDecimal("50.0"), data.getSulfate(), "Sulfate should match");
     }
 }

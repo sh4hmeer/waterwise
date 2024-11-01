@@ -13,9 +13,13 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 @Service
 public class DataServiceImpl implements DataServices {
+
+    private static final Logger LOGGER = Logger.getLogger(DataServiceImpl.class.getName());
 
     @Autowired
     private Datadao datadao;
@@ -97,7 +101,8 @@ public class DataServiceImpl implements DataServices {
                 return parseData(response.body());
             }
         } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.WARNING, "Interrupted", e);
+            Thread.currentThread().interrupt();
         }
         return null;
     }
@@ -114,7 +119,8 @@ public class DataServiceImpl implements DataServices {
                 return parseData(response.body());
             }
         } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.WARNING, "Interrupted", e);
+            Thread.currentThread().interrupt();
         }
         return null;
     }
@@ -125,7 +131,7 @@ public class DataServiceImpl implements DataServices {
         try {
             return objectMapper.readValue(jsonData, Data.class);
         } catch (IOException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.WARNING, "Context", e);
         }
         return null;
     }

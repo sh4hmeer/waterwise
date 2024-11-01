@@ -20,7 +20,7 @@ import com.example.cis4900.spring.template.data.dao.Datadao; // Updated import f
 import com.example.cis4900.spring.template.data.models.Data; // Updated import for Data
 import com.example.cis4900.spring.template.data.DataServiceImpl;
 
-public class DataServiceImplTest { // Updated class name to DataServiceImplTest
+class DataServiceImplTest { // Updated class name to DataServiceImplTest
 
     @Mock
     private Datadao dataDao; // Updated variable name to dataDao
