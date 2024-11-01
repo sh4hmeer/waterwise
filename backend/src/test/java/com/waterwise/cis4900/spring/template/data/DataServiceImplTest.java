@@ -34,7 +34,7 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
     }
 
     @Test
-    public void testAddData() {
+    void testAddData() {
         Data newData = new Data(
             1, "Lake Ontario", "Main Station", 
             LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), 
@@ -58,7 +58,7 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
     }
 
     @Test
-    public void testGetData() {
+    void testGetData() {
         Data expectedData = new Data(
             1, "Lake Ontario", "Main Station", 
             LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), 
@@ -83,7 +83,7 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
     }
 
     @Test
-    public void testUpdateData() {
+    void testUpdateData() {
         Data updatedData = new Data(
             1, "Lake Ontario", "Main Station", 
             LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), 
@@ -107,7 +107,7 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
     }
 
     @Test
-    public void testDeleteData() {
+    void testDeleteData() {
         Integer id = 1;
 
         String result = dataService.deleteData(id); // Updated method call
@@ -117,7 +117,7 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
     }
 
     @Test
-    public void testAllData() {
+    void testAllData() {
         List<Data> expectedDataList = new ArrayList<>();
         when(dataDao.findAll()).thenReturn(expectedDataList);
 
@@ -129,7 +129,7 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
     }
 
     @Test
-    public void testCount() {
+    void testCount() {
         Integer expectedCount = 5;
         when(dataDao.getCount()).thenReturn(expectedCount);
 

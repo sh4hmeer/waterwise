@@ -35,7 +35,7 @@ public class IndustrialWastewaterTest {
     }
 
     @Test
-    public void testIndustrialWastewaterConstructor() {
+    void testIndustrialWastewaterConstructor() {
         Integer id = 1;
         String sector = "Manufacturing";
         String worksName = "Plant A";
@@ -63,7 +63,7 @@ public class IndustrialWastewaterTest {
     }
 
     @Test
-    public void testIndustrialWastewaterGetters() {
+    void testIndustrialWastewaterGetters() {
         assertEquals(1, industrialWastewater.getId(), "ID should match");
         assertEquals("Manufacturing", industrialWastewater.getSector(), "Sector should match");
         assertEquals("Plant A", industrialWastewater.getWorksName(), "Works name should match");
@@ -83,7 +83,7 @@ public class IndustrialWastewaterTest {
     }
 
     @Test
-    public void testIndustrialWastewaterSetters() {
+    void testIndustrialWastewaterSetters() {
         industrialWastewater.setId(2);
         industrialWastewater.setSector("Chemical");
         industrialWastewater.setWorksName("Plant B");
