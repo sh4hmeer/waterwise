@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test;
 
 import com.example.cis4900.spring.template.data.models.IndustrialWastewater;
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.YearMonth;
 
 /*
@@ -24,12 +23,10 @@ class IndustrialWastewaterTest {
 
     @BeforeEach
     public void setUp() {
-        // Initialize IndustrialWastewater with default values
-        LocalDate sampleDate = LocalDate.now();
         industrialWastewater = new IndustrialWastewater(
             1, "Manufacturing", "Plant A", "Municipality A",
             YearMonth.of(2023, 10), "Control Point A", "Chemical A",
-            "mg/L", "Monthly", "Dissolved Solids",
+            "mg/L", "Monthly", "Structured", "Dissolved Solids",
             new BigDecimal("50.0"), "mg/L", "Regulation A"
         );
     }
@@ -45,6 +42,7 @@ class IndustrialWastewaterTest {
         String parameterName = "Chemical A";
         String parameterReportedAs = "mg/L";
         String frequency = "Monthly";
+        String resultStructure = "Structured";
         String componentType = "Dissolved Solids";
         BigDecimal value = new BigDecimal("50.0");
         String unitOfMeasure = "mg/L";
@@ -52,7 +50,7 @@ class IndustrialWastewaterTest {
 
         IndustrialWastewater testWastewater = new IndustrialWastewater(
             id, sector, worksName, municipality, sampleDate, controlPointName,
-            parameterName, parameterReportedAs, frequency,
+            parameterName, parameterReportedAs, frequency, resultStructure,
             componentType, value, unitOfMeasure, regulation
         );
 
@@ -82,7 +80,7 @@ class IndustrialWastewaterTest {
         industrialWastewater.setSector("Chemical");
         industrialWastewater.setWorksName("Plant B");
         industrialWastewater.setMunicipality("Municipality B");
-        YearMonth sampleDate = YearMonth.of(2023, 10); // New sample date
+        YearMonth sampleDate = YearMonth.of(2023, 10); 
         industrialWastewater.setSampleDate(sampleDate);
         industrialWastewater.setControlPointName("Control Point B");
         industrialWastewater.setParameterName("Chemical B");

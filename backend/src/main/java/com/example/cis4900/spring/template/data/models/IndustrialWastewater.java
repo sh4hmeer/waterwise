@@ -38,7 +38,7 @@ public class IndustrialWastewater {
     // Constructor with fields
     public IndustrialWastewater(Integer id, String sector, String worksName, String municipality,
                                 YearMonth sampleDate, String controlPointName, String parameterName,
-                                String parameterReportedAs, String frequency, String componentType,
+                                String parameterReportedAs, String frequency, String resultStructure, String componentType,
                                 BigDecimal value, String unitOfMeasure, String regulation) {
         this.id = id;
         this.sector = sector;
