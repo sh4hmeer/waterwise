@@ -1,6 +1,5 @@
 package com.example.cis4900.spring.template.data;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.cis4900.spring.template.data.dao.IndustrialWastewaterDao;
@@ -20,8 +19,11 @@ public class IndustrialWastewaterServiceImpl implements IndustrialWastewaterServ
 
     private static final Logger LOGGER = Logger.getLogger(IndustrialWastewaterServiceImpl.class.getName());
 
-    @Autowired
     private IndustrialWastewaterDao wastewaterDao;
+
+    public IndustrialWastewaterServiceImpl(IndustrialWastewaterDao wastewaterDao){
+        this.wastewaterDao = wastewaterDao;
+    }
 
     @Override
     public String addWastewaterData(IndustrialWastewater newWastewaterData) {

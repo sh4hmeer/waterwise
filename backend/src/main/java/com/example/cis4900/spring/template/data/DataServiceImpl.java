@@ -1,6 +1,5 @@
 package com.example.cis4900.spring.template.data;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.cis4900.spring.template.data.dao.Datadao;
@@ -21,8 +20,11 @@ public class DataServiceImpl implements DataServices {
 
     private static final Logger LOGGER = Logger.getLogger(DataServiceImpl.class.getName());
 
-    @Autowired
     private Datadao datadao;
+
+    public DataServiceImpl(Datadao datadao) {
+        this.datadao = datadao;
+    }
 
     @Override
     public String addData(Data newData) {
