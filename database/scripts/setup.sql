@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS industrial_wastewater (
     parameter_name VARCHAR(100),  -- Pollutant or substance being measured
     parameter_reported_as VARCHAR(50),  -- How the parameter is expressed
     frequency VARCHAR(50),  -- Frequency of sample collection
-    result_structure VARCHAR(100),  -- Structure or format of the result. Marked as extraneous
+    --result_structure VARCHAR(100),  -- Structure or format of the result. Marked as extraneous
     component_type VARCHAR(50),  -- Type of component in the wastewater (e.g., dissolved solids)
     value DECIMAL(10, 2),  -- Measured value of the parameter
     unit_of_measure VARCHAR(50),  -- Unit of measurement for the value
@@ -52,4 +52,4 @@ CREATE TABLE IF NOT EXISTS industrial_wastewater (
 ALTER TABLE water_quality DROP COLUMN IF EXISTS station_code;
 ALTER TABLE industrial_wastewater DROP COLUMN IF EXISTS company_code;
 ALTER TABLE industrial_wastewater DROP COLUMN IF EXISTS control_point_id;
---ALTER TABLE industrial_wastewater DROP COLUMN IF EXISTS result_structure; add back result_structure column
+ALTER TABLE industrial_wastewater DROP COLUMN IF EXISTS result_structure; add back result_structure column
