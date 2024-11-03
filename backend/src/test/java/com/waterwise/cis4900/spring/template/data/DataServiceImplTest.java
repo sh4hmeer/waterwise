@@ -10,31 +10,27 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.example.cis4900.spring.template.data.dao.Datadao; // Updated import for DataDao
-import com.example.cis4900.spring.template.data.models.Data; // Updated import for Data
+import com.example.cis4900.spring.template.data.dao.Datadao; 
+import com.example.cis4900.spring.template.data.models.Data; 
 import com.example.cis4900.spring.template.data.DataServiceImpl;
 
-public class DataServiceImplTest { // Updated class name to DataServiceImplTest
+@ExtendWith(MockitoExtension.class)
+class DataServiceImplTest { 
 
     @Mock
-    private Datadao dataDao; // Updated variable name to dataDao
+    private Datadao dataDao; 
 
     @InjectMocks
-    private DataServiceImpl dataService; // Updated variable name to dataService
-
-    @BeforeEach
-    public void setUp() {
-        MockitoAnnotations.initMocks(this);
-    }
+    private DataServiceImpl dataService;
 
     @Test
-    public void testAddData() {
+    void testAddData() {
         Data newData = new Data(
             1, "Lake Ontario", "Main Station", 
             LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), 
@@ -47,18 +43,18 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
             new BigDecimal("2.3"), new BigDecimal("7.8"), 
             new BigDecimal("0.045"), new BigDecimal("8.2"), 
             new BigDecimal("45.0")
-        ); // Creating a new Data object
+        ); 
 
         when(dataDao.save(newData)).thenReturn(newData);
 
-        String result = dataService.addData(newData); // Updated method call
+        String result = dataService.addData(newData); 
 
         assertEquals("Saved", result);
         verify(dataDao, times(1)).save(newData);
     }
 
     @Test
-    public void testGetData() {
+    void testGetData() {
         Data expectedData = new Data(
             1, "Lake Ontario", "Main Station", 
             LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), 
@@ -75,7 +71,7 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
 
         when(dataDao.findById(1)).thenReturn(Optional.of(expectedData));
 
-        Data result = dataService.getData(1); // Updated method call
+        Data result = dataService.getData(1); 
 
         assertNotNull(result);
         assertEquals(expectedData, result);
@@ -83,7 +79,7 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
     }
 
     @Test
-    public void testUpdateData() {
+    void testUpdateData() {
         Data updatedData = new Data(
             1, "Lake Ontario", "Main Station", 
             LocalDate.of(2023, 10, 8), new BigDecimal("75.5"), 
@@ -100,28 +96,28 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
 
         when(dataDao.save(updatedData)).thenReturn(updatedData);
 
-        String result = dataService.updateData(updatedData); // Updated method call
+        String result = dataService.updateData(updatedData);
 
         assertEquals("Updated", result);
         verify(dataDao, times(1)).save(updatedData);
     }
 
     @Test
-    public void testDeleteData() {
+    void testDeleteData() {
         Integer id = 1;
 
-        String result = dataService.deleteData(id); // Updated method call
+        String result = dataService.deleteData(id); 
 
         assertEquals("Deleted", result);
         verify(dataDao, times(1)).deleteById(id);
     }
 
     @Test
-    public void testAllData() {
+    void testAllData() {
         List<Data> expectedDataList = new ArrayList<>();
         when(dataDao.findAll()).thenReturn(expectedDataList);
 
-        Iterable<Data> result = dataService.allData(); // Updated method call
+        Iterable<Data> result = dataService.allData(); 
 
         assertNotNull(result);
         assertEquals(expectedDataList, result);
@@ -129,11 +125,11 @@ public class DataServiceImplTest { // Updated class name to DataServiceImplTest
     }
 
     @Test
-    public void testCount() {
+    void testCount() {
         Integer expectedCount = 5;
         when(dataDao.getCount()).thenReturn(expectedCount);
 
-        Integer result = dataService.count(); // Updated method call
+        Integer result = dataService.count(); 
 
         assertNotNull(result);
         assertEquals(expectedCount, result);

@@ -1,6 +1,5 @@
 package com.example.cis4900.spring.template.data;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.cis4900.spring.template.data.dao.Datadao;
@@ -13,12 +12,19 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 @Service
 public class DataServiceImpl implements DataServices {
 
-    @Autowired
+    private static final Logger LOGGER = Logger.getLogger(DataServiceImpl.class.getName());
+
     private Datadao datadao;
+
+    public DataServiceImpl(Datadao datadao) {
+        this.datadao = datadao;
+    }
 
     @Override
     public String addData(Data newData) {
@@ -97,7 +103,8 @@ public class DataServiceImpl implements DataServices {
                 return parseData(response.body());
             }
         } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.WARNING, "Interrupted", e);
+            Thread.currentThread().interrupt();
         }
         return null;
     }
@@ -114,7 +121,8 @@ public class DataServiceImpl implements DataServices {
                 return parseData(response.body());
             }
         } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.WARNING, "Interrupted", e);
+            Thread.currentThread().interrupt();
         }
         return null;
     }
@@ -125,7 +133,7 @@ public class DataServiceImpl implements DataServices {
         try {
             return objectMapper.readValue(jsonData, Data.class);
         } catch (IOException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.WARNING, "Context", e);
         }
         return null;
     }

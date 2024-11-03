@@ -1,6 +1,5 @@
 package com.example.cis4900.spring.template.data;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.cis4900.spring.template.data.dao.IndustrialWastewaterDao;
@@ -12,12 +11,19 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 @Service
 public class IndustrialWastewaterServiceImpl implements IndustrialWastewaterServices {
 
-    @Autowired
+    private static final Logger LOGGER = Logger.getLogger(IndustrialWastewaterServiceImpl.class.getName());
+
     private IndustrialWastewaterDao wastewaterDao;
+
+    public IndustrialWastewaterServiceImpl(IndustrialWastewaterDao wastewaterDao){
+        this.wastewaterDao = wastewaterDao;
+    }
 
     @Override
     public String addWastewaterData(IndustrialWastewater newWastewaterData) {
@@ -86,7 +92,8 @@ public class IndustrialWastewaterServiceImpl implements IndustrialWastewaterServ
                 return parseWastewaterData(response.body());
             }
         } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.WARNING, "Interrupted", e);
+            Thread.currentThread().interrupt();
         }
         return null;
     }
@@ -97,7 +104,7 @@ public class IndustrialWastewaterServiceImpl implements IndustrialWastewaterServ
         try {
             return objectMapper.readValue(jsonData, IndustrialWastewater.class);
         } catch (IOException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.WARNING, "Context", e);
         }
         return null;
     }
