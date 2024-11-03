@@ -45,6 +45,19 @@ test-frontend:
     - when: always
   allow_failure: false
 
+test-python:
+  stage: test
+  image: python:3.9
+  script:
+    - cd python
+    - pip install --upgrade pip
+    - pip install pytest coverage requests
+    - coverage run -m pytest
+    - coverage report -m
+  rules:
+    - when: always
+  allow_failure: false
+
 # LINT STAGE
 lint-backend:
   stage: lint
