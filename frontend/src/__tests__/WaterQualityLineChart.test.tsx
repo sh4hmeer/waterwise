@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import LineChartComponent from '../components/WaterQualityLineChart';
 import { getWaterQualityData } from '../services/waterAPIService';
@@ -9,7 +9,12 @@ jest.mock('../services/waterAPIService');
 const mockData = [
   { sampleDate: '2024-01-01', ph: 7.5, lakeName: 'Blue Chalk Lake' },
   { sampleDate: '2024-01-02', ph: 6.8, lakeName: 'Blue Chalk Lake' },
-  { sampleDate: '2024-01-03', ph: 7.2, lakeName: 'Green Lake' }, // Should be filtered out
+  { sampleDate: '2024-01-03', ph: 7.2, lakeName: 'Green Lake' },
+  { sampleDate: '2024-01-04', ph: 7.1, lakeName: 'Green Lake' },
+  { sampleDate: '2024-01-05', ph: 7.3, lakeName: 'Red Lake' },
+  { sampleDate: '2024-01-06', ph: 7.7, lakeName: 'Red Lake' },
+  { sampleDate: '2024-01-07', ph: 7.6, lakeName: 'Red Lake' },
+  { sampleDate: '2024-01-08', ph: 7.4, lakeName: 'Red Lake' },
 ];
 
 jest.mock('recharts', () => {
@@ -64,12 +69,26 @@ describe('LineChartComponent', () => {
 
     // Check that the chart title is displayed
     expect(
-      screen.getByText('Blue Chalk Lake Historical Water pH')
+      screen.getByText('Blue Chalk Lake pH Levels')
     ).toBeInTheDocument();
 
     // Check for the existence of the mocked chart components
     expect(screen.getByTestId('line-chart')).toBeInTheDocument();
     expect(screen.getByTestId('x-axis')).toBeInTheDocument();
     expect(screen.getByTestId('y-axis')).toBeInTheDocument();
+  });
+
+  it('handles empty data array gracefully', async () => {
+    (getWaterQualityData as jest.Mock).mockResolvedValue([]);
+    
+    render(<LineChartComponent />);
+    
+    await waitFor(() => {
+      expect(screen.queryByText(/loading.../i)).not.toBeInTheDocument();
+    });
+
+    const selectElement = screen.getByTestId('lake-select');
+    expect(selectElement).toBeInTheDocument();
+    expect(screen.queryAllByRole('combobox')).toHaveLength(1);
   });
 });
