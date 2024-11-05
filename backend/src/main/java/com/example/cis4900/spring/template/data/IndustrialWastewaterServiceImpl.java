@@ -13,6 +13,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.List;
 
 @Service
 public class IndustrialWastewaterServiceImpl implements IndustrialWastewaterServices {
@@ -107,5 +108,9 @@ public class IndustrialWastewaterServiceImpl implements IndustrialWastewaterServ
             LOGGER.log(Level.WARNING, "Context", e);
         }
         return null;
+    }
+
+    public List<IndustrialWastewater> getWastewaterByWorksName(String worksName) {
+        return wastewaterDao.findByWorksName(worksName);
     }
 }
