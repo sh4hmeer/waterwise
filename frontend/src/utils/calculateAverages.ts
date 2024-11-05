@@ -32,8 +32,6 @@ export interface Sample {
 }
 
 export const calculateAverages = (data: Sample[]) => {
-    console.log('testdata');
-    console.log(data);
     const totalSamples = data.length;
     const totalPh = data.reduce((sum, sample) => sum + sample.ph, 0);
     const totalConductance = data.reduce((sum, sample) => sum + sample.conductance, 0);
