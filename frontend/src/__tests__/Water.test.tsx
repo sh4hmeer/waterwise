@@ -11,6 +11,7 @@ test('fetches and displays water quality data', async () => {
 
   // Wait for the water quality data to appear
   await waitFor(() => {
+    expect(screen.getByText(/Water Quality Table/i)).toBeInTheDocument();
     expect(screen.getByText(/test lake 1/i)).toBeInTheDocument();
     expect(screen.getByText(/test lake 2/i)).toBeInTheDocument();
   });
@@ -23,9 +24,7 @@ test('fetches and displays wastewater data', async () => {
 
   // Wait for the wastewater data to appear
   await waitFor(() => {
-    expect(
-      screen.getByText(/Central Water Treatment Plant/i)
-    ).toBeInTheDocument();
-    expect(screen.getByText(/East River Water Facility/i)).toBeInTheDocument();
+    expect(screen.getByText(/Test Work 1/i)).toBeInTheDocument();
+    expect(screen.getByText(/Test Work 2/i)).toBeInTheDocument();
   });
 });
