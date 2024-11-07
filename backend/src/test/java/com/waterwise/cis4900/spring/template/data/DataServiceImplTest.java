@@ -1,27 +1,27 @@
 package com.waterwise.cis4900.spring.template.data;
-
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.test.context.ActiveProfiles;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.*;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-
 import com.example.cis4900.spring.template.data.dao.Datadao; 
 import com.example.cis4900.spring.template.data.models.Data; 
 import com.example.cis4900.spring.template.data.DataServiceImpl;
+import com.example.cis4900.spring.template.TemplateApplication;
 
-@ExtendWith(MockitoExtension.class)
-class DataServiceImplTest { 
+@SpringBootTest(classes = TemplateApplication.class)
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+public class DataServiceImplTest { 
 
     @Mock
     private Datadao dataDao; 
