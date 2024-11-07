@@ -18,6 +18,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.example.cis4900.spring.template.data.dao.Datadao; 
 import com.example.cis4900.spring.template.data.models.Data; 
+import com.example.cis4900.spring.template.data.models.CombinedData;
 import com.example.cis4900.spring.template.data.DataServiceImpl;
 
 @ExtendWith(MockitoExtension.class)
@@ -135,4 +136,113 @@ class DataServiceImplTest {
         assertEquals(expectedCount, result);
         verify(dataDao, times(1)).getCount();
     }
+    @Test
+    void testAddDataExceptionHandling() {
+    Data newData = new Data();
+    when(dataDao.save(newData)).thenThrow(new RuntimeException("Database error"));
+    
+    String result = dataService.addData(newData);
+    assertEquals("Database error", result);
+    }
+    @Test
+        void testUpdateDataExceptionHandling() {
+            Data updatedData = new Data();
+            when(dataDao.save(updatedData)).thenThrow(new RuntimeException("Update error"));
+
+            String result = dataService.updateData(updatedData);
+            assertEquals("Update error", result);
+        }
+    @Test
+        void testDeleteDataExceptionHandling() {
+            Integer id = 1;
+            doThrow(new RuntimeException("Delete error")).when(dataDao).deleteById(id);
+
+            String result = dataService.deleteData(id);
+
+            assertEquals("Delete error", result);
+        }
+
+    @Test
+    void testGetDataNotFound() {
+        when(dataDao.findById(1)).thenReturn(Optional.empty());
+
+        Data result = dataService.getData(1);
+
+        assertEquals(null, result);
+        verify(dataDao, times(1)).findById(1);
+    }
+        @Test
+        void testFetchCombinedData() {
+            // Define mock URLs
+            String waterApiUrl = "http://example.com/water";
+            String wastewaterApiUrl = "http://example.com/wastewater";
+
+            // Create a spy of the service to partially mock the HTTP calls
+            DataServiceImpl dataServiceSpy = spy(dataService);
+
+            // Define mock Data objects
+            Data waterData = new Data(1, "Lake Ontario", "Station A", LocalDate.now(),
+                    new BigDecimal("70"), new BigDecimal("30"), new BigDecimal("10"),
+                    new BigDecimal("20"), new BigDecimal("40"), new BigDecimal("10"),
+                    new BigDecimal("30"), new BigDecimal("50"), new BigDecimal("60"),
+                    new BigDecimal("70"), new BigDecimal("80"), new BigDecimal("90"),
+                    new BigDecimal("100"), new BigDecimal("110"), new BigDecimal("120"),
+                    new BigDecimal("130"), new BigDecimal("140"), new BigDecimal("150"));
+
+            Data wastewaterData = new Data(2, "Lake Ontario", "Station B", LocalDate.now(),
+                    new BigDecimal("80"), new BigDecimal("40"), new BigDecimal("20"),
+                    new BigDecimal("30"), new BigDecimal("50"), new BigDecimal("20"),
+                    new BigDecimal("40"), new BigDecimal("60"), new BigDecimal("70"),
+                    new BigDecimal("80"), new BigDecimal("90"), new BigDecimal("100"),
+                    new BigDecimal("110"), new BigDecimal("120"), new BigDecimal("130"),
+                    new BigDecimal("140"), new BigDecimal("150"), new BigDecimal("160"));
+
+            // Mock the HTTP call methods using the spy
+            doReturn(waterData).when(dataServiceSpy).fetchWaterQualityData(waterApiUrl);
+            doReturn(wastewaterData).when(dataServiceSpy).fetchWastewaterData(wastewaterApiUrl);
+
+            // Call the method under test
+            CombinedData result = dataServiceSpy.fetchCombinedData(waterApiUrl, wastewaterApiUrl);
+
+            // Assert the results
+            assertNotNull(result);
+            assertEquals(waterData, result.getWaterQuality());
+            assertEquals(wastewaterData, result.getWastewater());
+
+        }
+        @Test
+        void testCombinedDataGettersAndSetters() {
+            Data waterData = new Data(); // Create test data
+            Data wastewaterData = new Data(); // Create test data
+            
+            CombinedData combinedData = new CombinedData(waterData, wastewaterData);
+            
+            assertEquals(waterData, combinedData.getWaterQuality());
+            assertEquals(wastewaterData, combinedData.getWastewater());
+            
+            Data newWaterData = new Data();
+            Data newWastewaterData = new Data();
+            
+            combinedData.setWaterQuality(newWaterData);
+            combinedData.setWastewater(newWastewaterData);
+            
+            assertEquals(newWaterData, combinedData.getWaterQuality());
+            assertEquals(newWastewaterData, combinedData.getWastewater());
+        }
+        @Test
+        void testDeleteAllData() {
+            // Test successful deletion
+            String result = dataService.deleteAllData();
+            assertEquals("Database is cleared", result);
+            verify(dataDao, times(1)).deleteAll();
+        }
+        @Test
+        void testDeleteAllDataExceptionHandling() {
+            // Test exception handling
+            doThrow(new RuntimeException("Delete all error")).when(dataDao).deleteAll();
+            String result = dataService.deleteAllData();
+            assertEquals("Delete all error", result);
+        }
+
+
 }
