@@ -105,4 +105,9 @@ class IndustrialWastewaterTest {
         assertEquals("g/L", industrialWastewater.getUnitOfMeasure(), "Unit of measure should match");
         assertEquals("Regulation B", industrialWastewater.getRegulation(), "Regulation should match");
     }
+    @Test
+    void testDefaultConstructor() {
+    IndustrialWastewater wastewater = new IndustrialWastewater();
+    assertNotNull(wastewater, "Instance should be created");
+}
 }
