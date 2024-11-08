@@ -1,27 +1,32 @@
 package com.waterwise.cis4900.spring.template.data;
 
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.test.context.ActiveProfiles;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import static org.mockito.Mockito.*;
-
 import java.math.BigDecimal;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-
 import com.example.cis4900.spring.template.data.IndustrialWastewaterServiceImpl;
+import com.example.cis4900.spring.template.TemplateApplication;
 import com.example.cis4900.spring.template.data.dao.IndustrialWastewaterDao; 
 import com.example.cis4900.spring.template.data.models.IndustrialWastewater; 
 
-@ExtendWith(MockitoExtension.class)
-class IndustrialWastewaterImplTest { 
+@SpringBootTest(classes = TemplateApplication.class)
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+public class IndustrialWastewaterImplTest{ 
 
     @Mock
     private IndustrialWastewaterDao wastewaterDao; 
