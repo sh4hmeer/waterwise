@@ -1,8 +1,8 @@
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import WaterQualityLineChart from '../components/WaterQualityLineChart';
 import { getWasteWaterData } from '../services/waterAPIService';
+import WasteWaterLineChart from '../components/WasteWaterLineChart';
 
 jest.mock('../services/waterAPIService');
 
@@ -66,7 +66,7 @@ describe('WaterQualityLineChart', () => {
 
   it('renders loading state initially', () => {
     (getWasteWaterData as jest.Mock).mockResolvedValue([]);
-    render(<WaterQualityLineChart />);
+    render(<WasteWaterLineChart />);
     expect(screen.getByText(/loading.../i)).toBeInTheDocument();
   });
 
@@ -74,7 +74,7 @@ describe('WaterQualityLineChart', () => {
     (getWasteWaterData as jest.Mock).mockRejectedValue(
       new Error('Failed to fetch data')
     );
-    render(<WaterQualityLineChart />);
+    render(<WasteWaterLineChart />);
     await waitFor(() =>
       expect(screen.getByText(/an error occured/i)).toBeInTheDocument()
     );
@@ -83,7 +83,7 @@ describe('WaterQualityLineChart', () => {
 
   it('renders custom tooltip component', async () => {
     (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
-    render(<WaterQualityLineChart />);
+    render(<WasteWaterLineChart />);
 
     await waitFor(() => {
       expect(screen.getByTestId('tooltip')).toBeInTheDocument();

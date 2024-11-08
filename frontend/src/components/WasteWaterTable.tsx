@@ -5,6 +5,7 @@ import '../styles/buttons.css';
 import Alert from "@mui/material/Alert";
 import TableContainer from "@mui/material/TableContainer";
 import { Paper, Table, TableHead, TableRow, TableCell, TableBody, TablePagination, TableSortLabel } from "@mui/material";
+import SearchBar from "./SearchBar";
 
 interface WasteWaterData {
   id: number;
@@ -22,6 +23,8 @@ type OrderBy = keyof Omit<WasteWaterData, 'id' | 'unitOfMeasure'>;
 
 const WasteWaterTable = () => {
   const [data, setData] = useState<any[]>([]);
+  const [filteredData, setFilteredData] = useState<any[]>([])
+  const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [databaseUpdateTrigger, setDatabaseUpdateTrigger] = useState(0);
@@ -81,6 +84,23 @@ const WasteWaterTable = () => {
     });
   };
 
+  //Updates the table when user types in the search field
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const value = event.target.value;
+    setSearchQuery(value);
+
+    if (value === '') {
+      setFilteredData(data);
+    } else {
+      const filteredWorkNames = data.filter(d =>
+        Object.values(d).some(val =>
+          String(val).toLowerCase().includes(value.toLowerCase())
+        )
+      );
+      setFilteredData(filteredWorkNames);
+    }
+  };
+
   //fetches the data from the BE/DB for waste water
   useEffect(() => {
       const fetchData = async () => {
@@ -89,6 +109,7 @@ const WasteWaterTable = () => {
           const fetchedData = await getWasteWaterData();
           if (Array.isArray(fetchedData)) {
             setData(fetchedData);
+            setFilteredData(fetchedData);
           } else {
             setError('Failed to fetch notes');
           }
@@ -112,6 +133,12 @@ const WasteWaterTable = () => {
             <Alert severity="error">
               An error occured with displaying the data: {error}
             </Alert>
+          )}
+
+          {!loading && !error &&(
+            <div>
+              <SearchBar searchQuery={searchQuery} onQueryChange={handleSearchChange} />
+            </div>
           )}
 
           {data && data.length > 0 && ( 
@@ -156,7 +183,7 @@ const WasteWaterTable = () => {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {sortData(data)
+                {sortData(filteredData)
                   .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                   .map((entry) => {
                     return (
@@ -176,7 +203,7 @@ const WasteWaterTable = () => {
           <TablePagination
             rowsPerPageOptions={[50, 100, 250, 500, { label: 'All', value: -1 }]}
             component="div"
-            count={data.length}
+            count={filteredData.length}
             rowsPerPage={rowsPerPage}
             page={page}
             onPageChange={handleChangePage}
