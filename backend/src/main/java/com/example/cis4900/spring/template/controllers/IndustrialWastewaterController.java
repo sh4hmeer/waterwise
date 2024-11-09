@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.util.List;
 
@@ -62,7 +61,7 @@ public class IndustrialWastewaterController {
     }
 
     @GetMapping("/filter")
-    public @ResponseBody List<IndustrialWastewater> filterByWorksName(@RequestParam String worksName) {
+    public List<IndustrialWastewater> filterByWorksName(@RequestParam String worksName) {
         return wastewaterServices.getWastewaterByWorksName(worksName);
     }
 }
