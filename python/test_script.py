@@ -1,5 +1,6 @@
 import pytest
 import requests
+import math
 from unittest.mock import patch, mock_open
 from decimal import Decimal
 from datetime import datetime
@@ -101,7 +102,7 @@ def test_transform_data():
     ]
     transformed = transform_data(sample_data)
     assert transformed[0]["lakeName"] == "Lake X"
-    assert transformed[0]["calcium"] == 20.0
+    assert math.isclose(transformed[0]["calcium"], 20.0, rel_tol=1e-9)
     assert transformed[0]["ph"] == 7.5
 
 
