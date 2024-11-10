@@ -49,6 +49,16 @@ CREATE TABLE IF NOT EXISTS industrial_wastewater (
 );
 
 
+CREATE TABLE IF NOT EXISTS stream_water_quality (
+    id INT AUTO_INCREMENT PRIMARY KEY,  -- Primary Key
+    station VARCHAR(100) NOT NULL,  -- station where the sample was collected
+    parm_description VARCHAR(255),  -- description of the parameter being measured
+    year INT NOT NULL,  -- Year of sample collection
+    result DECIMAL(10, 2)  -- Measured result of the parameter
+);
+
+
+
 ALTER TABLE water_quality DROP COLUMN IF EXISTS station_code;
 ALTER TABLE industrial_wastewater DROP COLUMN IF EXISTS company_code;
 ALTER TABLE industrial_wastewater DROP COLUMN IF EXISTS control_point_id;
