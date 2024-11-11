@@ -1,8 +1,16 @@
 from decimal import Decimal
 from datetime import datetime
 import requests
+import logging
 
-API_URL = "http://localhost:8080"
+# Configure logging
+logging.basicConfig(
+    filename="/var/log/cron.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+)
+
+API_URL = "http://backend:8080"
 
 # Define the file path for the last fetch date
 fetch_date_file = "last_fetch_date.txt"
@@ -269,20 +277,20 @@ def sync_stream_water_quality():
 
 
 if __name__ == "__main__":
-    print("Script started.")
+    logging.info("Script started.")
 
     # Delete data first
     delete_all_stream_water_quality_data()
 
     stream_water_quality_success, stream_water_quality_message = sync_stream_water_quality()
-    print(f"Stream Water Quality Sync: {stream_water_quality_message}")
+    logging.info(f"Stream Water Quality Sync: {stream_water_quality_message}")
 
     # Run the sync tasks (this will be executed by the cron job)
     water_quality_success, water_quality_message = sync_water_quality()
-    print(f"Water Quality Sync: {water_quality_message}")
+    logging.info(f"Water Quality Sync: {water_quality_message}")
 
     wastewater_success, wastewater_message = sync_wastewater()
-    print(f"Wastewater Sync: {wastewater_message}")
+    logging.info(f"Wastewater Sync: {wastewater_message}")
 
     # Update the last fetch date to today's date
     new_fetch_date = datetime.now().strftime("%Y-%m-%d")
