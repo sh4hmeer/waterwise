@@ -1,18 +1,8 @@
 from decimal import Decimal
 from datetime import datetime
 import requests
-import logging
 
-# Configure logging
-logging.basicConfig(
-    filename="/var/log/cron.log",
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
-
-API_URL = "http://backend:8080/api/data/update"
-
-WASTE_WATER_API_URL = "http://backend:8080/api/wastewater/update"
+API_URL = "http://localhost:8080"
 
 # Define the file path for the last fetch date
 fetch_date_file = "last_fetch_date.txt"
@@ -80,6 +70,27 @@ def fetch_wastewater_data():
         return []
 
 
+def fetch_stream_water_quality_data():
+    try:
+        url = (
+            "https://cis-data-service.socs.uoguelph.ca/data/Stream_Water_Quality"
+        )
+
+        response = requests.get(
+            url,
+            headers={
+                "Apikey": "uP6FcMmkuIxVMtjKTvBHOgGd0echs38L3OuoPRTh_84wvIq2CR2w7A"
+            },
+        )
+
+        response.raise_for_status()  # Raise error for bad status codes
+        
+        return response.json()[0:50000]
+    except requests.exceptions.RequestException as e:
+        print(f"Error fetching stream water quality data: {e}")
+        return []
+
+
 def transform_data(data):
     transformed_data = []
 
@@ -95,6 +106,16 @@ def transform_wastewater_data(data):
 
     for item in data:
         transformed_item = transform_wastewater_data_entry(item)
+        transformed_data.append(transformed_item)
+
+    return transformed_data
+
+
+def transform_stream_water_quality_data(data):
+    transformed_data = []
+
+    for item in data:
+        transformed_item = transform_stream_water_quality_data_entry(item)
         transformed_data.append(transformed_item)
 
     return transformed_data
@@ -130,6 +151,15 @@ def transform_data_entry(entry):
     }
 
 
+def transform_stream_water_quality_data_entry(entry):
+    return {
+        "station": entry.get("\ufeffSTATION"),
+        "parmDescription": entry.get("PARM_DESCRIPTION"),
+        "year": int(entry.get("YEAR")),
+        "result": float(entry.get("RESULT")), 
+    }
+
+
 def transform_wastewater_data_entry(data):
     try:
         # Try parsing with the full date format first
@@ -159,10 +189,33 @@ def transform_wastewater_data_entry(data):
     return transformed_data
 
 
+def add_stream_water_quality_data_to_database(data):
+    try:
+        for stream_water_quality in data:
+            response = requests.post(API_URL + "/api/stream-water-quality/add", json=stream_water_quality)
+            response.raise_for_status()  # Raise error for bad status codes
+
+        return True, "Stream water quality added successfully!"
+    except requests.exceptions.RequestException as e:
+        return False, f"Error adding data to database: {e}"
+
+
+def delete_all_stream_water_quality_data():
+    try:
+        response = requests.delete(API_URL + "/api/stream-water-quality/deleteAll")
+        if response.status_code == 200:
+            print("All stream water quality data deleted successfully.")
+        else:
+            print(f"Failed to delete data. Status code: {response.status_code}")
+            print(f"Response: {response.text}")
+    except requests.exceptions.RequestException as e:
+        print(f"An error occurred: {e}")
+
+
 def update_data_in_database(data):
     try:
         for water_quality in data:
-            response = requests.put(API_URL, json=water_quality)
+            response = requests.put(API_URL + "/api/data/update", json=water_quality)
             response.raise_for_status()  # Raise error for bad status codes
 
         return True, "Data updated successfully!"
@@ -173,7 +226,7 @@ def update_data_in_database(data):
 def update_wastewater_data_in_database(data):
     try:
         for wastewater in data:
-            response = requests.put(WASTE_WATER_API_URL, json=wastewater)
+            response = requests.put(API_URL + "/api/wastewater/update", json=wastewater)
             response.raise_for_status()  # Raise error for bad status codes
 
         return True, "Data updated successfully!"
@@ -204,15 +257,32 @@ def sync_wastewater():
     return update_wastewater_data_in_database(transformed_data)
 
 
+def sync_stream_water_quality():
+    # Step 1: Fetch data from the data service
+    stream_water_quality = fetch_stream_water_quality_data()  # Maximum 50000 entries
+
+    # Step 2: Transform data to adhere to schema
+    transformed_data = transform_stream_water_quality_data(stream_water_quality)
+
+    # Step 3: Add data to the database
+    return add_stream_water_quality_data_to_database(transformed_data)
+
+
 if __name__ == "__main__":
-    logging.info("Script started.")
+    print("Script started.")
+
+    # Delete data first
+    delete_all_stream_water_quality_data()
+
+    stream_water_quality_success, stream_water_quality_message = sync_stream_water_quality()
+    print(f"Stream Water Quality Sync: {stream_water_quality_message}")
 
     # Run the sync tasks (this will be executed by the cron job)
     water_quality_success, water_quality_message = sync_water_quality()
-    logging.info(f"Water Quality Sync: {water_quality_message}")
+    print(f"Water Quality Sync: {water_quality_message}")
 
     wastewater_success, wastewater_message = sync_wastewater()
-    logging.info(f"Wastewater Sync: {wastewater_message}")
+    print(f"Wastewater Sync: {wastewater_message}")
 
     # Update the last fetch date to today's date
     new_fetch_date = datetime.now().strftime("%Y-%m-%d")
