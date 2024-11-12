@@ -81,7 +81,8 @@ def fetch_wastewater_data():
 def fetch_stream_water_quality_data():
     try:
         url = (
-            "https://cis-data-service.socs.uoguelph.ca/data/Stream_Water_Quality"
+            f"https://cis-data-service.socs.uoguelph.ca/data/Stream_Water_Quality"
+            f"?after={last_fetch_date}"
         )
 
         response = requests.get(
@@ -197,27 +198,15 @@ def transform_wastewater_data_entry(data):
     return transformed_data
 
 
-def add_stream_water_quality_data_to_database(data):
+def update_stream_water_quality_data_in_database(data):
     try:
         for stream_water_quality in data:
-            response = requests.post(API_URL + "/api/stream-water-quality/add", json=stream_water_quality)
+            response = requests.put(API_URL + "/api/stream-water-quality/update", json=stream_water_quality)
             response.raise_for_status()  # Raise error for bad status codes
 
-        return True, "Stream water quality added successfully!"
+        return True, "Stream water quality data updated successfully!"
     except requests.exceptions.RequestException as e:
         return False, f"Error adding data to database: {e}"
-
-
-def delete_all_stream_water_quality_data():
-    try:
-        response = requests.delete(API_URL + "/api/stream-water-quality/deleteAll")
-        if response.status_code == 200:
-            print("All stream water quality data deleted successfully.")
-        else:
-            print(f"Failed to delete data. Status code: {response.status_code}")
-            print(f"Response: {response.text}")
-    except requests.exceptions.RequestException as e:
-        print(f"An error occurred: {e}")
 
 
 def update_data_in_database(data):
@@ -273,19 +262,16 @@ def sync_stream_water_quality():
     transformed_data = transform_stream_water_quality_data(stream_water_quality)
 
     # Step 3: Add data to the database
-    return add_stream_water_quality_data_to_database(transformed_data)
+    return update_stream_water_quality_data_in_database(transformed_data)
 
 
 if __name__ == "__main__":
     logging.info("Script started.")
 
-    # Delete data first
-    delete_all_stream_water_quality_data()
-
+    # Run the sync tasks (this will be executed by the cron job)
     stream_water_quality_success, stream_water_quality_message = sync_stream_water_quality()
     logging.info(f"Stream Water Quality Sync: {stream_water_quality_message}")
 
-    # Run the sync tasks (this will be executed by the cron job)
     water_quality_success, water_quality_message = sync_water_quality()
     logging.info(f"Water Quality Sync: {water_quality_message}")
 
