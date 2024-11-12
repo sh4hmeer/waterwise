@@ -102,7 +102,7 @@ const WaterQualityTable = () => {
 
     return (
       <>
-        <h2>Water Quality Table</h2>
+        <h2 className="TableTitle">Water Quality Table</h2>
         
         <div className="table-container">
           {loading && <p>Loading...</p>}
@@ -113,8 +113,8 @@ const WaterQualityTable = () => {
           )}
 
           {data && data.length > 0 && ( 
-          <Paper sx={{ width: '100%', overflow: 'hidden' }}>
-          <TableContainer sx={{ maxHeight: 600 }}>
+          <Paper sx={{ width: '98%', overflow: 'hidden' }}>
+          <TableContainer sx={{ maxHeight: 540 }}>
             <Table stickyHeader data-testid="water-quality-table">
               <TableHead>
                 <TableRow>

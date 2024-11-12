@@ -133,7 +133,8 @@ const WasteWaterTable = () => {
 
     return (
       <>
-        <h2>Waste Water Table</h2>
+        {/* <Navbar/> */}
+        <h2 className="TableTitle">Waste Water Table</h2>
 
         <div className="table-container">
           {loading && <p>Loading...</p>}
@@ -150,8 +151,8 @@ const WasteWaterTable = () => {
           )}
 
           {data && data.length > 0 && ( 
-          <Paper sx={{ width: '100%', overflow: 'hidden' }}>
-          <TableContainer sx={{ maxHeight: 440 }}>
+          <Paper sx={{ width: '98%', overflow: 'hidden' }}>
+          <TableContainer sx={{ maxHeight: 460 }}>
             <Table stickyHeader data-testid="waste-water-table">
               <TableHead>
                 <TableRow>
