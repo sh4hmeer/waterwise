@@ -1,19 +1,21 @@
 import pytest
 import requests
-import math
 from unittest.mock import patch, mock_open
-from decimal import Decimal
 from datetime import datetime
 from script import (
     read_last_fetch_date,
     write_last_fetch_date,
     fetch_inland_lake_drinking_water_quality_data,
+    fetch_stream_water_quality_data,  # Added stream water quality function
     fetch_wastewater_data,
     transform_data,
+    transform_stream_water_quality_data,  # Added stream water quality transform function
     transform_wastewater_data,
     update_data_in_database,
+    update_stream_water_quality_data_in_database,  # Added stream water quality update function
     update_wastewater_data_in_database,
     sync_water_quality,
+    sync_stream_water_quality,  # Added stream water quality sync function
     sync_wastewater,
 )
 
@@ -52,6 +54,23 @@ def test_fetch_inland_lake_drinking_water_quality_data(mocker):
 def test_fetch_inland_lake_drinking_water_quality_data_exception(mocker):
     mocker.patch("requests.get", side_effect=requests.exceptions.RequestException)
     data = fetch_inland_lake_drinking_water_quality_data()
+    assert data == []
+
+
+# Test fetching stream water quality data with a successful response
+def test_fetch_stream_water_quality_data(mocker):
+    mocker.patch(
+        "requests.get",
+        return_value=mocker.Mock(status_code=200, json=lambda: [{"sample": "data"}]),
+    )
+    data = fetch_stream_water_quality_data()
+    assert data == [{"sample": "data"}]
+
+
+# Test fetching stream water quality data with an exception
+def test_fetch_stream_water_quality_data_exception(mocker):
+    mocker.patch("requests.get", side_effect=requests.exceptions.RequestException)
+    data = fetch_stream_water_quality_data()
     assert data == []
 
 
@@ -102,8 +121,25 @@ def test_transform_data():
     ]
     transformed = transform_data(sample_data)
     assert transformed[0]["lakeName"] == "Lake X"
-    assert math.isclose(transformed[0]["calcium"], 20.0, rel_tol=1e-9)
+    assert transformed[0]["calcium"] == 20.0
     assert transformed[0]["ph"] == 7.5
+
+
+# Test transforming stream water quality data
+def test_transform_stream_water_quality_data():
+    sample_data = [
+        {
+            "\ufeffSTATION": "STATION A",
+            "PARM_DESCRIPTION": "S123",
+            "YEAR": 2016,
+            "RESULT": 8.5,
+        }
+    ]
+    transformed = transform_stream_water_quality_data(sample_data)
+    assert transformed[0]["station"] == "STATION A"
+    assert transformed[0]["parmDescription"] == "S123"
+    assert transformed[0]["year"] == 2016
+    assert transformed[0]["result"] == 8.5
 
 
 # Test transforming wastewater data
@@ -139,10 +175,33 @@ def test_update_data_in_database(mocker):
     assert success is True
 
 
+# Test updating stream water quality data in the database with a successful response
+def test_update_stream_water_quality_data_in_database(mocker):
+    mocker.patch("requests.put", return_value=mocker.Mock(status_code=200))
+    success, message = update_stream_water_quality_data_in_database(
+        [{"sample": "data"}]
+    )
+    assert success is True
+
+
 # Test updating data in the database with an exception
 def test_update_data_in_database_exception(mocker):
     mocker.patch("requests.put", side_effect=requests.exceptions.RequestException)
     success, message = update_data_in_database([{"sample": "data"}])
+    assert success is False
+
+
+# Test updating wastewater data in the database with a successful response
+def test_update_wastewater_data_in_database(mocker):
+    mocker.patch("requests.put", return_value=mocker.Mock(status_code=200))
+    success, message = update_wastewater_data_in_database([{"sample": "data"}])
+    assert success is True
+
+
+# Test updating wastewater data in the database with an exception
+def test_update_wastewater_data_in_database_exception(mocker):
+    mocker.patch("requests.put", side_effect=requests.exceptions.RequestException)
+    success, message = update_wastewater_data_in_database([{"sample": "data"}])
     assert success is False
 
 
@@ -158,6 +217,23 @@ def test_sync_water_quality(mocker):
         return_value=(True, "Data updated successfully!"),
     )
     success, message = sync_water_quality()
+    assert success is True
+
+
+# Test sync stream water quality function
+def test_sync_stream_water_quality(mocker):
+    mocker.patch(
+        "script.fetch_stream_water_quality_data", return_value=[{"sample": "data"}]
+    )
+    mocker.patch(
+        "script.transform_stream_water_quality_data",
+        return_value=[{"sample": "transformed data"}],
+    )
+    mocker.patch(
+        "script.update_stream_water_quality_data_in_database",
+        return_value=(True, "Data updated successfully!"),
+    )
+    success, message = sync_stream_water_quality()
     assert success is True
 
 
