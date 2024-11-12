@@ -1,4 +1,5 @@
 import pytest
+from pytest import approx
 import requests
 from unittest.mock import patch, mock_open
 from datetime import datetime
@@ -121,8 +122,8 @@ def test_transform_data():
     ]
     transformed = transform_data(sample_data)
     assert transformed[0]["lakeName"] == "Lake X"
-    assert transformed[0]["calcium"] == 20.0
-    assert transformed[0]["ph"] == 7.5
+    assert transformed[0]["calcium"] == approx(20.0, rel=1e-9)
+    assert transformed[0]["ph"] == approx(7.5, rel=1e-9)
 
 
 # Test transforming stream water quality data
@@ -139,7 +140,7 @@ def test_transform_stream_water_quality_data():
     assert transformed[0]["station"] == "STATION A"
     assert transformed[0]["parmDescription"] == "S123"
     assert transformed[0]["year"] == 2016
-    assert transformed[0]["result"] == 8.5
+    assert transformed[0]["result"] == approx(8.5, rel=1e-9)
 
 
 # Test transforming wastewater data
@@ -165,7 +166,7 @@ def test_transform_wastewater_data():
     ]
     transformed = transform_wastewater_data(sample_data)
     assert transformed[0]["sector"] == "Industry"
-    assert transformed[0]["value"] == 10.0
+    assert transformed[0]["value"] == approx(10.0, rel=1e-9)
 
 
 # Test updating data in the database with a successful response
