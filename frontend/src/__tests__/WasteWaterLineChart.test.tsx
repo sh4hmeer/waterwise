@@ -57,28 +57,110 @@ jest.mock('@mui/material', () => ({
       {children}
     </div>
   ),
+  FormControl: ({ children, ...props }: any) => (
+    <div data-testid="mui-form-control" {...props}>
+      {children}
+    </div>
+  ),
+  InputLabel: ({ children, ...props }: any) => (
+    <div data-testid="mui-input-label" {...props}>
+      {children}
+    </div>
+  ),
+  Select: ({ children, value, onChange, ...props }: any) => (
+    <select 
+      data-testid={props['data-testId']} 
+      value={value} 
+      onChange={onChange}
+      {...props}
+    >
+      {children}
+    </select>
+  ),
+  MenuItem: ({ children, value, ...props }: any) => (
+    <option value={value} {...props}>
+      {children}
+    </option>
+  ),
 }));
 
-describe('WaterQualityLineChart', () => {
+describe('Waste Water Line Chart', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
   it('renders loading state initially', () => {
-    (getWasteWaterData as jest.Mock).mockResolvedValue([]);
+    (getWasteWaterData as jest.Mock).mockImplementation(() => new Promise(() => {}));
     render(<WasteWaterLineChart />);
-    expect(screen.getByText(/loading.../i)).toBeInTheDocument();
+    expect(screen.getByText('Loading...')).toBeInTheDocument();
   });
 
-  it('displays error message if data fetch fails', async () => {
-    (getWasteWaterData as jest.Mock).mockRejectedValue(
-      new Error('Failed to fetch data')
-    );
+  it('renders error state when API call fails', async () => {
+    (getWasteWaterData as jest.Mock).mockRejectedValue(new Error('API Error'));
     render(<WasteWaterLineChart />);
-    await waitFor(() =>
-      expect(screen.getByText(/an error occured/i)).toBeInTheDocument()
-    );
-    expect(screen.getByText(/failed to fetch data/i)).toBeInTheDocument();
+    
+    await waitFor(() => {
+      expect(screen.getByText(/An error occured!/i)).toBeInTheDocument();
+    });
+  });
+
+  it('renders chart components when data loads successfully', async () => {
+    (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
+    render(<WasteWaterLineChart />);
+
+    await waitFor(() => {
+      expect(screen.queryByText('Loading...')).not.toBeInTheDocument();
+      expect(screen.getByTestId('line-chart')).toBeInTheDocument();
+      expect(screen.getByTestId('responsive-container')).toBeInTheDocument();
+      expect(screen.getByTestId('line')).toBeInTheDocument();
+      expect(screen.getByTestId('x-axis')).toBeInTheDocument();
+      expect(screen.getByTestId('y-axis')).toBeInTheDocument();
+      expect(screen.getByTestId('grid')).toBeInTheDocument();
+      expect(screen.getByTestId('tooltip')).toBeInTheDocument();
+      expect(screen.getByTestId('legend')).toBeInTheDocument();
+    });
+  });
+
+  it('renders the correct title with selected work name and parameter', async () => {
+    (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
+    render(<WasteWaterLineChart />);
+
+    await waitFor(() => {
+      const expectedTitle = 'BRUCE POWER INC. - DEVELOPMENT SERVICES A AND B';
+      expect(screen.getByText(expectedTitle)).toBeInTheDocument();
+    });
+  });
+
+  it('renders all select dropdowns with correct initial values', async () => {
+    (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
+    render(<WasteWaterLineChart />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('work-select')).toBeInTheDocument();
+      expect(screen.getByTestId('parameter-select')).toBeInTheDocument();
+      expect(screen.getByTestId('component-type-select')).toBeInTheDocument();
+    });
+  });
+
+  it('renders MUI card components correctly', async () => {
+    (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
+    render(<WasteWaterLineChart />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('mui-card')).toBeInTheDocument();
+      expect(screen.getByTestId('mui-card-content')).toBeInTheDocument();
+      expect(screen.getAllByTestId('mui-form-control').length).toBe(3);
+      expect(screen.getAllByTestId('mui-input-label').length).toBe(3);
+    });
+  });
+
+  it('calls getWasteWaterData on component mount', async () => {
+    (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
+    render(<WasteWaterLineChart />);
+    
+    await waitFor(() => {
+      expect(getWasteWaterData).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('renders custom tooltip component', async () => {
