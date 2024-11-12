@@ -83,7 +83,7 @@ describe('Waste Water Table', () => {
     });
   });
 
-  describe('Water Quality paganation', () => {
+  describe('Waste Water paganation', () => {
     it('can update the paganation for the table', async () => {
       const mockData = Array.from({ length: 50 }, (_, index) => ({
         id: index + 1,
@@ -258,13 +258,13 @@ describe('Waste Water Table', () => {
       //ascending sort
       fireEvent.click(dateHeader);
       let cells = screen.getAllByRole('cell');
-      //Row of cells, date is 2 over compared to water quality, so access cells[2] not cells[1]
-      expect(cells[2]).toHaveTextContent('2024-09');
+      //Row of cells, date is 5 over compared to water quality, so access cells[5] not cells[1]
+      expect(cells[5]).toHaveTextContent('2024-09');
       
       //descending sort
       fireEvent.click(dateHeader);
       cells = screen.getAllByRole('cell');
-      expect(cells[2]).toHaveTextContent('2024-12');
+      expect(cells[5]).toHaveTextContent('2024-12');
     });
   });
 });

@@ -24,6 +24,7 @@ test('fetches and displays wastewater data', async () => {
 
   // Wait for the wastewater data to appear
   await waitFor(() => {
+    expect(screen.getByText(/Waste Water Table/i)).toBeInTheDocument();
     expect(screen.getByText(/Test Work 1/i)).toBeInTheDocument();
     expect(screen.getByText(/Test Work 2/i)).toBeInTheDocument();
   });

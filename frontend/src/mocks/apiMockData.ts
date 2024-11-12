@@ -79,7 +79,7 @@ export const wastewaterData = [
   {
     id: 1,
     worksName: 'Test Work 1',
-    componentType: 'Nitrogen',
+    componentType: 'Nitrogen, Ammonium+Ammonia',
     sampleDate: '2024-10-05',
     sector: 'Industrial',
     value: 15.5,
