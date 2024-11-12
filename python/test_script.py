@@ -171,37 +171,35 @@ def test_transform_wastewater_data():
 # Test updating data in the database with a successful response
 def test_update_data_in_database(mocker):
     mocker.patch("requests.put", return_value=mocker.Mock(status_code=200))
-    success, message = update_data_in_database([{"sample": "data"}])
+    success, _ = update_data_in_database([{"sample": "data"}])
     assert success is True
 
 
 # Test updating stream water quality data in the database with a successful response
 def test_update_stream_water_quality_data_in_database(mocker):
     mocker.patch("requests.put", return_value=mocker.Mock(status_code=200))
-    success, message = update_stream_water_quality_data_in_database(
-        [{"sample": "data"}]
-    )
+    success, _ = update_stream_water_quality_data_in_database([{"sample": "data"}])
     assert success is True
 
 
 # Test updating data in the database with an exception
 def test_update_data_in_database_exception(mocker):
     mocker.patch("requests.put", side_effect=requests.exceptions.RequestException)
-    success, message = update_data_in_database([{"sample": "data"}])
+    success, _ = update_data_in_database([{"sample": "data"}])
     assert success is False
 
 
 # Test updating wastewater data in the database with a successful response
 def test_update_wastewater_data_in_database(mocker):
     mocker.patch("requests.put", return_value=mocker.Mock(status_code=200))
-    success, message = update_wastewater_data_in_database([{"sample": "data"}])
+    success, _ = update_wastewater_data_in_database([{"sample": "data"}])
     assert success is True
 
 
 # Test updating wastewater data in the database with an exception
 def test_update_wastewater_data_in_database_exception(mocker):
     mocker.patch("requests.put", side_effect=requests.exceptions.RequestException)
-    success, message = update_wastewater_data_in_database([{"sample": "data"}])
+    success, _ = update_wastewater_data_in_database([{"sample": "data"}])
     assert success is False
 
 
@@ -216,7 +214,7 @@ def test_sync_water_quality(mocker):
         "script.update_data_in_database",
         return_value=(True, "Data updated successfully!"),
     )
-    success, message = sync_water_quality()
+    success, _ = sync_water_quality()
     assert success is True
 
 
@@ -233,7 +231,7 @@ def test_sync_stream_water_quality(mocker):
         "script.update_stream_water_quality_data_in_database",
         return_value=(True, "Data updated successfully!"),
     )
-    success, message = sync_stream_water_quality()
+    success, _ = sync_stream_water_quality()
     assert success is True
 
 
@@ -248,5 +246,5 @@ def test_sync_wastewater(mocker):
         "script.update_wastewater_data_in_database",
         return_value=(True, "Data updated successfully!"),
     )
-    success, message = sync_wastewater()
+    success, _ = sync_wastewater()
     assert success is True
