@@ -1,0 +1,49 @@
+.Navbar {
+    height: 64px;
+}
+
+.Navbar nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    padding: 1rem 2rem;
+    background-color: white;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.Navbar nav .Title {
+    display: flex;
+    align-items: center;
+    margin-left: 200px;
+}
+
+.Navbar nav .Title h2 {
+    display: inline;
+    margin: 0;
+}
+
+.Navbar nav .Title .SecondWord {
+    color: #0074D9;
+}
+
+.Navbar nav .NavElements {
+    display: flex;
+    list-style: none;
+    gap: 25px; 
+    margin-right: 200px;
+}
+
+.Navbar nav .NavElements li a:link,
+.Navbar nav .NavElements li a:visited {
+    color: black;
+    text-decoration: none;
+    transition: border-bottom 0.3s ease;
+}
+
+.Navbar nav .NavElements li a:hover {
+    border-bottom: 2px solid #0074D9;
+}
+
+.Navbar nav .NavElements li a:active {
+    color: black;
+}
