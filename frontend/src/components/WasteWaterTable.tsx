@@ -13,6 +13,7 @@ interface WasteWaterData {
   componentType: string;
   sampleDate: string;
   sector: string;
+  parameterName: string;
   value: number;
   unitOfMeasure: string;
   frequency: string;
@@ -35,10 +36,11 @@ const WasteWaterTable = () => {
 
   const colHeaders: { id: OrderBy; label: string; numeric: boolean }[] = [
     { id: 'worksName', label: 'Work Name', numeric: false },
-    { id: 'componentType', label: 'Component Type', numeric: false },
-    { id: 'sampleDate', label: 'Sample Date', numeric: false },
     { id: 'sector', label: 'Sector', numeric: false },
+    { id: 'componentType', label: 'Component Type', numeric: false },
+    { id: 'parameterName', label: 'Parameter Name', numeric: false },
     { id: 'value', label: 'Value', numeric: true },
+    { id: 'sampleDate', label: 'Sample Date', numeric: false },
     { id: 'frequency', label: 'Frequency', numeric: false }
   ];
 
@@ -100,6 +102,12 @@ const WasteWaterTable = () => {
       setFilteredData(filteredWorkNames);
     }
   };
+
+  const parseParameterName = (paraName: string): string => {
+    if (!paraName) return '';
+    const [mainNameSegment] = paraName.split(",", 1);
+    return mainNameSegment;
+  }
 
   //fetches the data from the BE/DB for waste water
   useEffect(() => {
@@ -189,10 +197,11 @@ const WasteWaterTable = () => {
                     return (
                       <TableRow key={entry.id}>
                         <TableCell align="left">{entry.worksName}</TableCell>
+                        <TableCell align="left">{entry.sector}</TableCell> 
                         <TableCell align="left">{entry.componentType}</TableCell>
-                        <TableCell align="left">{entry.sampleDate}</TableCell>
-                        <TableCell align="left">{entry.sector}</TableCell>
+                        <TableCell align="left">{parseParameterName(entry.parameterName)}</TableCell>
                         <TableCell align="justify">{`${entry.value} ${entry.unitOfMeasure}`}</TableCell>
+                        <TableCell align="left">{entry.sampleDate}</TableCell>
                         <TableCell align="left">{entry.frequency}</TableCell>
                       </TableRow>
                     );
