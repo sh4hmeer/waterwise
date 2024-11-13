@@ -1,5 +1,5 @@
 import React from 'react';
-import { act, findByTestId, findByText, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { getWasteWaterData } from '../services/waterAPIService';
 import WasteWaterLineChart from '../components/WasteWaterLineChart';
