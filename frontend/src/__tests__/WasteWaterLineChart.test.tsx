@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, findByTestId, findByText, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { getWasteWaterData } from '../services/waterAPIService';
 import WasteWaterLineChart from '../components/WasteWaterLineChart';
@@ -23,7 +23,7 @@ const mockData = [
   },
   {
     sampleDate: '2024-01-03',
-    worksName: 'OTHER FACILITY',  // Should be filtered out
+    worksName: 'OTHER FACILITY',
     parameterName: 'AMMONIUM+AMMONIA, TOTAL   FILTER.REAC',
     value: 0.20,
     unitOfMeasure: 'mg/L'
@@ -121,6 +121,18 @@ describe('Waste Water Line Chart', () => {
     });
   });
 
+  it('updates available parameters and component types when work name changes', async () => {
+    (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
+    render(<WasteWaterLineChart />);
+
+    await waitFor(() => {
+      const workSelect = screen.getByTestId('work-select');
+      fireEvent.change(workSelect, { target: { value: 'OTHER FACILITY' } });
+      expect(screen.getByTestId('parameter-select')).toBeInTheDocument();
+      expect(screen.getByTestId('component-type-select')).toBeInTheDocument();
+    });
+  });
+
   it('renders the correct title with selected work name and parameter', async () => {
     (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
     render(<WasteWaterLineChart />);
@@ -171,76 +183,22 @@ describe('Waste Water Line Chart', () => {
       expect(screen.getByTestId('tooltip')).toBeInTheDocument();
     });
   });
+
+  it('renders custom tooltip component', async () => {
+    (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
+    render(<WasteWaterLineChart />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('tooltip')).toBeInTheDocument();
+    });
+  });
+
+  it('handles error state when API call fails', async () => {
+    (getWasteWaterData as jest.Mock).mockRejectedValue(new Error('API Error'));
+    render(<WasteWaterLineChart />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/An error occured!/i)).toBeInTheDocument();
+    });
+  });
 });
-
-// //broken up otherwise tests hang
-// describe('Waste Water Line Chart pt 2', () => {
-//   beforeEach(() => {
-//     jest.clearAllMocks();
-//   });
-
-//   it('updates selectedWorkData when handleWorkName is called', async () => {
-//     (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
-//     render(<WasteWaterLineChart />);
-
-//     await waitFor(() => {
-//       const workSelect = screen.getByTestId('work-select');
-//       fireEvent.change(workSelect, { target: { value: 'OTHER FACILITY' } });
-//       expect(screen.getByText('OTHER FACILITY - AMMONIUM+AMMONIA, TOTAL   FILTER.REAC')).toBeInTheDocument();
-//     });
-//   });
-
-//   it('updates selectedParameterName and availableComponentTypes when handleParameterName is called', async () => {
-//     (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
-//     render(<WasteWaterLineChart />);
-
-//     await waitFor(() => {
-//       const parameterSelect = screen.getByTestId('parameter-select');
-//       fireEvent.change(parameterSelect, { target: { value: 'AMMONIUM+AMMONIA, TOTAL   FILTER.REAC' } });
-//       expect(screen.getByText('BRUCE POWER INC. - DEVELOPMENT SERVICES A AND B - AMMONIUM+AMMONIA, TOTAL   FILTER.REAC')).toBeInTheDocument();
-//       expect(screen.getByTestId('component-type-select')).toBeInTheDocument();
-//     });
-//   });
-
-//   it('updates selectedComponentType and selectedWorkData when handleComponentType is called', async () => {
-//     (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
-//     render(<WasteWaterLineChart />);
-
-//     await waitFor(() => {
-//       const componentTypeSelect = screen.getByTestId('component-type-select');
-//       fireEvent.change(componentTypeSelect, { target: { value: 'Average' } });
-//       expect(screen.getByText('BRUCE POWER INC. - DEVELOPMENT SERVICES A AND B - AMMONIUM+AMMONIA, TOTAL   FILTER.REAC')).toBeInTheDocument();
-//       expect(screen.getByTestId('line')).toBeInTheDocument();
-//     });
-//   });
-
-//   it('handles error state when API call fails', async () => {
-//     (getWasteWaterData as jest.Mock).mockRejectedValue(new Error('API Error'));
-//     render(<WasteWaterLineChart />);
-
-//     await waitFor(() => {
-//       expect(screen.getByText(/An error occured!/i)).toBeInTheDocument();
-//     });
-//   });
-
-//   it('renders custom tooltip component', async () => {
-//     (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
-//     render(<WasteWaterLineChart />);
-
-//     await waitFor(() => {
-//       expect(screen.getByTestId('tooltip')).toBeInTheDocument();
-//     });
-//   });
-
-//   it('updates available parameters and component types when work name changes', async () => {
-//     (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
-//     render(<WasteWaterLineChart />);
-
-//     await waitFor(() => {
-//       const workSelect = screen.getByTestId('work-select');
-//       fireEvent.change(workSelect, { target: { value: 'OTHER FACILITY' } });
-//       expect(screen.getByTestId('parameter-select')).toBeInTheDocument();
-//       expect(screen.getByTestId('component-type-select')).toBeInTheDocument();
-//     });
-//   });
-// });
