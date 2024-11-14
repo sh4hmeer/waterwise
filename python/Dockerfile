@@ -1,6 +1,9 @@
 # Use an official Python runtime as a parent image
 FROM python:3.9-slim
 
+# Create a non-root user and group
+RUN groupadd -r appuser && useradd -r -g appuser appuser
+
 # Set the working directory in the container
 WORKDIR /usr/app/
 
@@ -28,8 +31,12 @@ RUN chmod 0644 /etc/cron.d/cron
 # # Apply cron job
 RUN crontab /etc/cron.d/cron
 
-# # Create a log file to store the output from the cron job
-RUN touch /var/log/cron.log
+# Create a log file for the cron job and set permissions
+RUN touch /var/log/cron.log && \
+    chown -R appuser:appuser /usr/app /var/log/cron.log
+
+# Switch to the non-root user
+USER appuser
 
 # # Run the command on container startup
 CMD cron && tail -f /var/log/cron.log
