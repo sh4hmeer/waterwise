@@ -7,6 +7,15 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
+  "jest": {
+    "coveragePathIgnorePatterns": [
+      "src/types",
+      "src/setupProxy",
+      "src/jest.setup.ts",
+      "src/mocks",
+      "src/index.tsx"
+    ]
+  },
   "devDependencies": {
     "@eslint/js": "^9.10.0",
     "@testing-library/dom": "^7.31.2",

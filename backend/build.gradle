@@ -11,6 +11,24 @@ group = 'com.example.cis4900.spring'
 version = '1.0'
 archivesBaseName="waterwise-app"
 
+sourceSets {
+    main {
+        java {
+            srcDir file('src/main/java')
+        }
+    }
+    integrationTest {
+        java {
+            srcDir file('src/integration-test/java')
+        }
+        resources {
+            srcDir file('src/integration-test/resources')
+        }
+        compileClasspath += sourceSets.main.output + configurations.testRuntimeClasspath
+        runtimeClasspath += sourceSets.main.output + configurations.testRuntimeClasspath
+    }
+}
+
 
 repositories {
     mavenCentral()
@@ -50,14 +68,24 @@ test {
     finalizedBy jacocoTestReport // report is always generated after tests run
 
 }
- jacocoTestReport {
+
+task integrationTest(type: Test) {
+    useJUnitPlatform {
+        includeTags 'integration'
+    }
+    testClassesDirs = sourceSets.integrationTest.output.classesDirs
+    classpath = sourceSets.integrationTest.runtimeClasspath
+}
+
+
+jacocoTestReport {
     dependsOn test // tests are required to run before generating the report
-    reports {
+    reports{
         csv.required = true
 
-     }
+    }
 
- }
+}
 
  task jacocoCsvReportToConsole {
     dependsOn jacocoTestReport
@@ -105,4 +133,5 @@ checkstyle {
     toolVersion = '10.12.4'
     configFile = file("config/checkstyle/checkstyle.xml")
 }
+
 

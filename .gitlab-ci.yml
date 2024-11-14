@@ -12,7 +12,7 @@ stages:
   - lint
   - sonar_analysis
 
-# BUILD STAGE
+# BUILD STAGE ------------------------------------------------------------------------------------------------------------------------------
 build-backend:
   stage: build
   image: gradle:7.5-jdk17
@@ -23,7 +23,7 @@ build-backend:
     - when: always
   allow_failure: false
 
-# TEST STAGE
+# TEST STAGE ------------------------------------------------------------------------------------------------------------------------------
 test-backend:
   stage: test
   image: gradle:7.5-jdk17
@@ -80,7 +80,7 @@ lint-frontend:
     - when: always
   allow_failure: false
 
-# SONAR ANALYSIS STAGE
+# SONAR ANALYSIS STAGE ------------------------------------------------------------------------------------------------------------------------------
 sonar_analysis_backend:
   image: gradle:8.2.0-jdk17-jammy
   stage: sonar_analysis
@@ -88,9 +88,9 @@ sonar_analysis_backend:
     - cd backend
     - gradle build -x checkstyleMain -x checkstyleTest sonar -Dsonar.login=$SONAR_BACKEND_TOKEN #must build because sonar needs  binaries for parts of the analysis
   allow_failure: true
-  # only:
-  #   - main
-  #   - branches
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 sonar_analysis_frontend:
   image: sonarsource/sonar-scanner-cli:latest
@@ -99,16 +99,19 @@ sonar_analysis_frontend:
     - cd frontend
     - npm install # Install project dependencies
     - npm run build # Compile TypeScript to JavaScript
+    - npm run test -- --ci --coverage 
     - sonar-scanner
       -Dsonar.projectKey=sugrid_frontend
       -Dsonar.sources=.
       -Dsonar.host.url=$SONAR_HOST_URL
       -Dsonar.login=$SONAR_FRONTEND_TOKEN
       -Dsonar.qualitygate.wait=true
+      -Dsonar.exclusions="jest.config.ts,eslint.config.js,src/setupProxy.js,src/index.tsx,src/App.tsx,src/jest.config.js,src/setupTests.ts,src/styles/**,src/mocks/**,src/types/**,src/__tests__/**"
   allow_failure: true
-  # only:
-  #   - main
-  #   - branches
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
 
 sonar_analysis_fetcher:
   image: sonarsource/sonar-scanner-cli:latest
@@ -122,7 +125,14 @@ sonar_analysis_fetcher:
       -Dsonar.host.url=$SONAR_HOST_URL
       -Dsonar.login=$SONAR_FETCHER_TOKEN
       -Dsonar.qualitygate.wait=true
+      -Dsonar.junit.reportPaths=tests/report.xml
+      -Dsonar.python.coverage.reportPaths=tests/coverage.xml
+      -Dsonar.qualitygate.wait=false
   allow_failure: true
-  # only:
-  #   - main
-  #   - branches
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+
+after_script:
+  - echo "Hey, its me the pipeline. Im done now :)"

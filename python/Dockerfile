@@ -25,14 +25,9 @@ COPY script.py .
 
 COPY cron /etc/cron.d/cron
 
-# # Give execution rights on the cron job
-RUN chmod 0644 /etc/cron.d/cron
-
-# # Apply cron job
-RUN crontab /etc/cron.d/cron
-
-# Create a log file for the cron job and set permissions
-RUN touch /var/log/cron.log && \
+RUN chmod 0644 /etc/cron.d/cron && \
+    crontab /etc/cron.d/cron && \
+    touch /var/log/cron.log && \
     chown -R appuser:appuser /usr/app /var/log/cron.log
 
 # Switch to the non-root user
@@ -42,4 +37,4 @@ USER appuser
 ENV API_KEY=$API_KEY
 
 # # Run the command on container startup
-CMD cron && tail -f /var/log/cron.log
+CMD ["sh", "-c", "cron && tail -f /var/log/cron.log"]

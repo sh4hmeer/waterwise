@@ -4,6 +4,7 @@ import {
 } from 'recharts';
 import { Card, CardContent, FormControl, InputLabel, MenuItem, Select, SelectChangeEvent } from '@mui/material';
 import { getWasteWaterData } from '../services/waterAPIService';
+import CustomTooltip from './CustomTooltip';
 
 const WasteWaterLineChart = () => {
   const [data, setData] = useState<any[]>([]);
@@ -135,24 +136,6 @@ const WasteWaterLineChart = () => {
     updateSelectedData(data, selectedWorkName, selectedParameterName, newComponentType);
   };
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div style={{
-          backgroundColor: "white",
-          padding: "10px",
-          border: "1px solid #ccc",
-          borderRadius: "8px",
-          boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)"
-        }}>
-          <p>{`Type: ${payload[0].payload.sampleDate}`}</p>
-          <p>{`${payload[0].value} ${payload[0].payload.unitOfMeasure}\n`}</p>
-        </div>
-      );
-    }
-    return null;
-  };
-
   return (
     <>
       {loading && <p>Loading...</p>}
@@ -164,10 +147,7 @@ const WasteWaterLineChart = () => {
           <h2>{selectedWorkName} - {selectedParameterName}</h2>
 
           <div className="flex gap-4 mb-4">
-            {/*
-              TODO: Move this form control to its own component. This return value is kinda getting out of hand
-            */}
-            <FormControl sx={{ minWidth: 180, marginX: '15px' }}>
+            <FormControl sx={{ minWidth: 180, marginX: '15px', marginY:'15px' }}>
               <InputLabel id="work-input-select-label">Select Work</InputLabel>
               <Select
                 labelId="work-select-label"
@@ -185,7 +165,7 @@ const WasteWaterLineChart = () => {
               </Select>
             </FormControl>
 
-            <FormControl sx={{ minWidth: 160, marginX: '15px'}}>
+            <FormControl sx={{ minWidth: 160, marginX: '15px', marginY:'15px'}}>
               <InputLabel id="parameter-input-select-label">Select Parameter</InputLabel>
               <Select
                 labelId="parameter-select-label"
@@ -203,7 +183,7 @@ const WasteWaterLineChart = () => {
               </Select>
             </FormControl>
 
-            <FormControl sx={{ minWidth: 120, marginX: '15px' }}>
+            <FormControl sx={{ minWidth: 120, marginX: '15px' , marginY:'15px'}}>
               <InputLabel id="component-type-input-select-label">Select Type</InputLabel>
               <Select
                 labelId="component-type-select-label"
