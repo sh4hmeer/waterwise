@@ -14,9 +14,9 @@ COPY build.gradle .
 
 COPY src src
 
-ARG TEST_PROFILE
+ARG TEST_INTEGRATION
 
-ENV SPRING_PROFILES_ACTIVE=${TEST_PROFILE}
+ENV SPRING_PROFILES_ACTIVE=${TEST_INTEGRATION}
 
 ## Ensure the Gradle Wrapper script is executable
 RUN chmod +x ./gradlew

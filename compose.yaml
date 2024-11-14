@@ -8,7 +8,7 @@ services: # Defines the services that make up the application
     build:
       context: ./backend
       args:
-        - TEST_PROFILE=$TEST_PROFILE # For testing; sets the spring boot active profile (i.e., integration)
+        - TEST_INTEGRATION=$TEST_INTEGRATION # For testing; sets the spring boot active profile (i.e., integration)
 
     ports:
       - '8080:8080' # Exposes port 8080 on the host and maps it to port 8080 in the container
