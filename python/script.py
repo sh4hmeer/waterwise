@@ -10,7 +10,7 @@ logging.basicConfig(
     format="%(asctime)s - %(levelname)s - %(message)s",
 )
 
-API_URL = "http://backend:8080"
+API_URL = "https://backend:8080"
 
 # Define the file path for the last fetch date
 fetch_date_file = "last_fetch_date.txt"
