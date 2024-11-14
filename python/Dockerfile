@@ -38,5 +38,8 @@ RUN touch /var/log/cron.log && \
 # Switch to the non-root user
 USER appuser
 
+# Set default environment variables (can be overwritten at runtime)
+ENV API_KEY=$API_KEY
+
 # # Run the command on container startup
 CMD cron && tail -f /var/log/cron.log
