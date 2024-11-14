@@ -147,7 +147,7 @@ const WasteWaterLineChart = () => {
           <h2>{selectedWorkName} - {selectedParameterName}</h2>
 
           <div className="flex gap-4 mb-4">
-            <FormControl sx={{ minWidth: 180, marginX: '15px' }}>
+            <FormControl sx={{ minWidth: 180, marginX: '15px', marginY:'15px' }}>
               <InputLabel id="work-input-select-label">Select Work</InputLabel>
               <Select
                 labelId="work-select-label"
@@ -165,7 +165,7 @@ const WasteWaterLineChart = () => {
               </Select>
             </FormControl>
 
-            <FormControl sx={{ minWidth: 160, marginX: '15px'}}>
+            <FormControl sx={{ minWidth: 160, marginX: '15px', marginY:'15px'}}>
               <InputLabel id="parameter-input-select-label">Select Parameter</InputLabel>
               <Select
                 labelId="parameter-select-label"
@@ -183,7 +183,7 @@ const WasteWaterLineChart = () => {
               </Select>
             </FormControl>
 
-            <FormControl sx={{ minWidth: 120, marginX: '15px' }}>
+            <FormControl sx={{ minWidth: 120, marginX: '15px' , marginY:'15px'}}>
               <InputLabel id="component-type-input-select-label">Select Type</InputLabel>
               <Select
                 labelId="component-type-select-label"

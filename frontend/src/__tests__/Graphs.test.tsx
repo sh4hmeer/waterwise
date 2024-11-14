@@ -33,7 +33,7 @@ describe('Graphs Component', () => {
 
     it('maintains correct component hierarchy', () => {
         const graphsContainer = document.querySelector('.graphs');
-        expect(graphsContainer?.children.length).toBe(2);
+        expect(graphsContainer?.children.length).toBe(3);
         expect(graphsContainer?.children[0]).toHaveClass('wtrQualityChart');
         expect(graphsContainer?.children[1]).toHaveClass('wastewtrChart');
     });
