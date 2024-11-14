@@ -6,7 +6,11 @@ WORKDIR /usr/app/
 
 COPY requirements.txt .
 # Install mysql-connector-python and cron
-RUN pip install -r requirements.txt && apt-get update && apt-get -y install cron
+RUN pip install -r requirements.txt && \
+    apt-get update && \
+    apt-get -y install cron && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 # Copy the Python script and the cron job file into the container
 COPY script.py .
