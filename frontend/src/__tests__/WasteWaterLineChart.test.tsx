@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { getWasteWaterData } from '../services/waterAPIService';
 import WasteWaterLineChart from '../components/WasteWaterLineChart';
@@ -23,7 +23,7 @@ const mockData = [
   },
   {
     sampleDate: '2024-01-03',
-    worksName: 'OTHER FACILITY',  // Should be filtered out
+    worksName: 'OTHER FACILITY',
     parameterName: 'AMMONIUM+AMMONIA, TOTAL   FILTER.REAC',
     value: 0.20,
     unitOfMeasure: 'mg/L'
@@ -121,6 +121,18 @@ describe('Waste Water Line Chart', () => {
     });
   });
 
+  it('updates available parameters and component types when work name changes', async () => {
+    (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
+    render(<WasteWaterLineChart />);
+
+    await waitFor(() => {
+      const workSelect = screen.getByTestId('work-select');
+      fireEvent.change(workSelect, { target: { value: 'OTHER FACILITY' } });
+      expect(screen.getByTestId('parameter-select')).toBeInTheDocument();
+      expect(screen.getByTestId('component-type-select')).toBeInTheDocument();
+    });
+  });
+
   it('renders the correct title with selected work name and parameter', async () => {
     (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
     render(<WasteWaterLineChart />);
@@ -169,6 +181,24 @@ describe('Waste Water Line Chart', () => {
 
     await waitFor(() => {
       expect(screen.getByTestId('tooltip')).toBeInTheDocument();
+    });
+  });
+
+  it('renders custom tooltip component', async () => {
+    (getWasteWaterData as jest.Mock).mockResolvedValue(mockData);
+    render(<WasteWaterLineChart />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('tooltip')).toBeInTheDocument();
+    });
+  });
+
+  it('handles error state when API call fails', async () => {
+    (getWasteWaterData as jest.Mock).mockRejectedValue(new Error('API Error'));
+    render(<WasteWaterLineChart />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/An error occured!/i)).toBeInTheDocument();
     });
   });
 });
