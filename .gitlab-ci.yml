@@ -106,7 +106,7 @@ sonar_analysis_frontend:
       -Dsonar.host.url=$SONAR_HOST_URL
       -Dsonar.login=$SONAR_FRONTEND_TOKEN
       -Dsonar.qualitygate.wait=true
-      -Dsonar.exclusions="src/setupProxy.js,src/__tests__/**,eslint.config.js,src/mocks/**,src/index.tsx,src/App.tsx,src/jest.config.js,src/types/**,
+      -Dsonar.exclusions="src/setupProxy.js,src/__tests__/**,eslint.config.js,src/mocks/**,src/index.tsx,src/App.tsx,src/jest.config.js,src/types/**"
   allow_failure: true
   rules:
     - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
