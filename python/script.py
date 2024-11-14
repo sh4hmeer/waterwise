@@ -2,15 +2,11 @@ from decimal import Decimal
 from datetime import datetime
 import requests
 import logging
+import os
 
-# Configure logging
-logging.basicConfig(
-    filename="/var/log/cron.log",
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
+API_URL = "https://localhost:8080"
 
-API_URL = "https://backend:8080"
+API_KEY = os.getenv("API_KEY")
 
 # Define the file path for the last fetch date
 fetch_date_file = "last_fetch_date.txt"
@@ -44,7 +40,7 @@ def fetch_inland_lake_drinking_water_quality_data():
         response = requests.get(
             url,
             headers={
-                "Apikey": "uP6FcMmkuIxVMtjKTvBHOgGd0echs38L3OuoPRTh_84wvIq2CR2w7A"
+                "Apikey": API_KEY
             },
         )
 
@@ -66,7 +62,7 @@ def fetch_wastewater_data():
         response = requests.get(
             url,
             headers={
-                "Apikey": "uP6FcMmkuIxVMtjKTvBHOgGd0echs38L3OuoPRTh_84wvIq2CR2w7A"
+                "Apikey": API_KEY
             },
         )
 
@@ -88,7 +84,7 @@ def fetch_stream_water_quality_data():
         response = requests.get(
             url,
             headers={
-                "Apikey": "uP6FcMmkuIxVMtjKTvBHOgGd0echs38L3OuoPRTh_84wvIq2CR2w7A"
+                "Apikey": API_KEY
             },
         )
 
@@ -266,17 +262,17 @@ def sync_stream_water_quality():
 
 
 if __name__ == "__main__":
-    logging.info("Script started.")
+    print("Script started.")
 
     # Run the sync tasks (this will be executed by the cron job)
     stream_water_quality_success, stream_water_quality_message = sync_stream_water_quality()
-    logging.info(f"Stream Water Quality Sync: {stream_water_quality_message}")
+    print(f"Stream Water Quality Sync: {stream_water_quality_message}")
 
     water_quality_success, water_quality_message = sync_water_quality()
-    logging.info(f"Water Quality Sync: {water_quality_message}")
+    print(f"Water Quality Sync: {water_quality_message}")
 
     wastewater_success, wastewater_message = sync_wastewater()
-    logging.info(f"Wastewater Sync: {wastewater_message}")
+    print(f"Wastewater Sync: {wastewater_message}")
 
     # Update the last fetch date to today's date
     new_fetch_date = datetime.now().strftime("%Y-%m-%d")
