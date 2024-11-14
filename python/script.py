@@ -4,7 +4,14 @@ import requests
 import logging
 import os
 
-API_URL = "https://localhost:8080"
+# Configure logging
+logging.basicConfig(
+    filename="/var/log/cron.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+)
+
+API_URL = "https://backend:8080"
 
 API_KEY = os.getenv("API_KEY")
 
@@ -262,17 +269,17 @@ def sync_stream_water_quality():
 
 
 if __name__ == "__main__":
-    print("Script started.")
+    logging.info("Script started.")
 
     # Run the sync tasks (this will be executed by the cron job)
     stream_water_quality_success, stream_water_quality_message = sync_stream_water_quality()
-    print(f"Stream Water Quality Sync: {stream_water_quality_message}")
+    logging.info(f"Stream Water Quality Sync: {stream_water_quality_message}")
 
     water_quality_success, water_quality_message = sync_water_quality()
-    print(f"Water Quality Sync: {water_quality_message}")
+    logging.info(f"Water Quality Sync: {water_quality_message}")
 
     wastewater_success, wastewater_message = sync_wastewater()
-    print(f"Wastewater Sync: {wastewater_message}")
+    logging.info(f"Wastewater Sync: {wastewater_message}")
 
     # Update the last fetch date to today's date
     new_fetch_date = datetime.now().strftime("%Y-%m-%d")
