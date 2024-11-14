@@ -8,7 +8,7 @@ COPY requirements.txt .
 # Install mysql-connector-python and cron
 RUN pip install -r requirements.txt && \
     apt-get update && \
-    apt-get -y install cron && \
+    apt-get -y install --no-install-recommends cron && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
