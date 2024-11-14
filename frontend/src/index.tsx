@@ -5,10 +5,10 @@ import App from './App';
 
 // Function to start the mock service worker
 async function deferRender() {
-  if (process.env.NODE_ENV === 'development') {
-    const { worker } = require('./mocks/browser');
-    return worker.start();
-  }
+  // if (process.env.NODE_ENV === 'development') {
+  //   const { worker } = require('./mocks/browser');
+  //   return worker.start();
+  // }
   // If not in development, resolve immediately
   return Promise.resolve();
 }
