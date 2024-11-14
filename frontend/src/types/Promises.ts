@@ -42,3 +42,11 @@ export interface WasteWaterPromise {
     value: number;
     worksName: string;
 }
+
+export interface StreamWaterPromise {
+    id: number;
+    station: string;
+    parmDescription: string;
+    year: number;
+    result: number;
+}

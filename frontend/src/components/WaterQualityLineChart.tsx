@@ -48,7 +48,7 @@ const WaterQualityLineChart = () => {
         <CardContent>
           <h2>{selectedLake} pH Levels</h2>
           
-          <FormControl sx={{ minWidth: 180 }}>
+          <FormControl sx={{ minWidth: 180 , marginY:'15px'}}>
             <InputLabel id="lake-select-label">Select Lake</InputLabel>
             <Select
               labelId="lake-select-label"
