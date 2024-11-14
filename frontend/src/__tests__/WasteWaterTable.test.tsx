@@ -238,13 +238,13 @@ describe('Waste Water Table', () => {
       // Click for ascending sort
       fireEvent.click(phHeader);
       let cells = screen.getAllByRole('cell');
-      let phValues = cells.filter((_, index) => index % 6 === 2).map(cell => parseFloat(cell.textContent || '0'));
+      let phValues = cells.filter((_, index) => index % 6 === 2).map(cell => parseFloat(cell.textContent ?? '0'));
       expect(phValues).toEqual([...phValues].sort((a, b) => a - b));
       
       // Click again for descending sort
       fireEvent.click(phHeader);
       cells = screen.getAllByRole('cell');
-      phValues = cells.filter((_, index) => index % 6 === 2).map(cell => parseFloat(cell.textContent || '0'));
+      phValues = cells.filter((_, index) => index % 6 === 2).map(cell => parseFloat(cell.textContent ?? '0'));
       expect(phValues).toEqual([...phValues].sort((a, b) => b - a));
     });
 

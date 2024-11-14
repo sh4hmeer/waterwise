@@ -53,7 +53,6 @@ const WaterQualityTable = () => {
     setOrderBy(property);
   };
   
-  //TODO: Re-type a litte, perhaps remove the ?: operators for standard if/else if it makes it more readable
   //This sorts the data based on what the user wants, be it date, string or number
   //This is called whenever we load the table (or update it)
   const sortData = (data: WaterQualityData[]): WaterQualityData[] => {
