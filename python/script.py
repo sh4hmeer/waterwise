@@ -2,6 +2,7 @@ from decimal import Decimal
 from datetime import datetime
 import requests
 import logging
+import os
 
 # Configure logging
 logging.basicConfig(
@@ -10,7 +11,9 @@ logging.basicConfig(
     format="%(asctime)s - %(levelname)s - %(message)s",
 )
 
-API_URL = "http://backend:8080"
+API_URL = "https://backend:8080"
+
+API_KEY = os.getenv("API_KEY")
 
 # Define the file path for the last fetch date
 fetch_date_file = "last_fetch_date.txt"
@@ -44,7 +47,7 @@ def fetch_inland_lake_drinking_water_quality_data():
         response = requests.get(
             url,
             headers={
-                "Apikey": "uP6FcMmkuIxVMtjKTvBHOgGd0echs38L3OuoPRTh_84wvIq2CR2w7A"
+                "Apikey": API_KEY
             },
         )
 
@@ -66,7 +69,7 @@ def fetch_wastewater_data():
         response = requests.get(
             url,
             headers={
-                "Apikey": "uP6FcMmkuIxVMtjKTvBHOgGd0echs38L3OuoPRTh_84wvIq2CR2w7A"
+                "Apikey": API_KEY
             },
         )
 
@@ -88,7 +91,7 @@ def fetch_stream_water_quality_data():
         response = requests.get(
             url,
             headers={
-                "Apikey": "uP6FcMmkuIxVMtjKTvBHOgGd0echs38L3OuoPRTh_84wvIq2CR2w7A"
+                "Apikey": API_KEY
             },
         )
 

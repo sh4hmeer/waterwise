@@ -51,12 +51,13 @@ services: # Defines the services that make up the application
   python: # The Python application service
     build: ./python # Builds the Docker image from the Dockerfile in the './python' directory
     ports:
-      - '8000:8000' # Exposes port 8000 on the host and maps it to port 8000 in the container
-    environment: # Environment variables for the Python service
-      - DB_HOST=mysql # Hostname for the MySQL database, 'mysql' is the service name in docker-compose
-      - DB_DATABASE=template_db # The name of the database to use
-      - DB_USER=root # The username for the database
-      - DB_PASSWORD=pwd # The password for the database
+      - "8000:8000"  # Exposes port 8000 on the host and maps it to port 8000 in the container
+    environment:  # Environment variables for the Python service
+      - DB_HOST=mysql  # Hostname for the MySQL database, 'mysql' is the service name in docker-compose
+      - DB_DATABASE=template_db  # The name of the database to use
+      - DB_USER=root  # The username for the database
+      - DB_PASSWORD=pwd  # The password for the database
+      - API_KEY=${API_KEY}
     depends_on:
       - database # Ensures MySQL service is started before the Python service
     networks:
